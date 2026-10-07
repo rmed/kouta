@@ -23,39 +23,20 @@ namespace kouta::db::query
         WhereBuilder() = default;
 
         // Copyable
-        WhereBuilder(const WhereBuilder& other)
-        {
-            m_has_conditions = other.m_has_conditions;
-            m_conditions.str("");
-            m_conditions << other.m_conditions.str();
-        }
-
-        WhereBuilder& operator=(const WhereBuilder& other)
-        {
-            m_has_conditions = other.m_has_conditions;
-            m_conditions.str("");
-            m_conditions << other.m_conditions.str();
-
-            return *this;
-        }
+        WhereBuilder(const WhereBuilder& other);
+        WhereBuilder& operator=(const WhereBuilder& other);
 
         // Movable
         WhereBuilder(WhereBuilder&&) = default;
         WhereBuilder& operator=(WhereBuilder&&) = default;
 
         /// @brief Determine whether the builder has any conditions
-        explicit operator bool() const noexcept
-        {
-            return m_has_conditions;
-        }
+        explicit operator bool() const noexcept;
 
         virtual ~WhereBuilder() = default;
 
         /// @brief Build the final SQL WHERE clause for the query.
-        std::string build() const
-        {
-            return m_conditions.str();
-        }
+        std::string build() const;
 
         /// @brief Add an AND condition.
         ///
@@ -64,21 +45,7 @@ namespace kouta::db::query
         /// builder function has been called, will result in the conditional clauses.
         ///
         /// @param[in] builder              Function in which the clause will be built. Receives a @ref ConditionGroup.
-        WhereBuilder& and_(std::function<void(ConditionGroup&)>&& builder)
-        {
-            ConditionGroup group{};
-            builder(group);
-
-            if (m_has_conditions)
-            {
-                m_conditions << " AND ";
-            }
-
-            m_conditions << group.build();
-            m_has_conditions = true;
-
-            return *this;
-        }
+        WhereBuilder& and_(std::function<void(ConditionGroup&)>&& builder);
 
         /// @brief Add an OR condition.
         ///
@@ -87,21 +54,7 @@ namespace kouta::db::query
         /// builder function has been called, will result in the conditional clauses.
         ///
         /// @param[in] builder              Function in which the clause will be built. Receives a @ref ConditionGroup.
-        WhereBuilder& or_(std::function<void(ConditionGroup&)>&& builder)
-        {
-            ConditionGroup group{};
-            builder(group);
-
-            if (m_has_conditions)
-            {
-                m_conditions << " OR ";
-            }
-
-            m_conditions << group.build();
-            m_has_conditions = true;
-
-            return *this;
-        }
+        WhereBuilder& or_(std::function<void(ConditionGroup&)>&& builder);
 
     private:
         bool m_has_conditions;

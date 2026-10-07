@@ -33,19 +33,8 @@ namespace kouta::db::query
         QueryBuilder() = default;
 
         // Copyable
-        QueryBuilder(const QueryBuilder& other)
-        {
-            m_query.str("");
-            m_query << other.m_query.str();
-        }
-
-        QueryBuilder& operator=(const QueryBuilder& other)
-        {
-            m_query.str("");
-            m_query << other.m_query.str();
-
-            return *this;
-        }
+        QueryBuilder(const QueryBuilder& other);
+        QueryBuilder& operator=(const QueryBuilder& other);
 
         // Movable
         QueryBuilder(QueryBuilder&&) = default;
@@ -54,24 +43,7 @@ namespace kouta::db::query
         virtual ~QueryBuilder() = default;
 
         /// @brief Retrieve the SQL query string
-        std::string query() const
-        {
-            std::string query{m_query.str()};
-
-            // Trim trailing whitespaces
-            query.erase(
-                std::find_if(
-                    query.rbegin(),
-                    query.rend(),
-                    [](unsigned char c)
-                    {
-                        return !std::isspace(c);
-                    })
-                    .base(),
-                query.end());
-
-            return query;
-        }
+        std::string query() const;
 
         /// @brief Start building a SELECT query.
         ///
@@ -80,41 +52,8 @@ namespace kouta::db::query
         /// @param[in] table                Table from which to extract data.
         /// @param[in] columns              Set of columns to select. If empty, selects all columns.
         /// @{
-        virtual QueryBuilder& select(std::string_view table, std::initializer_list<std::string_view> columns)
-        {
-            return QueryBuilder::select(table, std::vector<std::string_view>{columns});
-        }
-
-        virtual QueryBuilder& select(std::string_view table, const std::vector<std::string_view>& columns)
-        {
-            m_query = std::ostringstream{};
-
-            m_query << "SELECT ";
-
-            if (columns.empty())
-            {
-                m_query << "*";
-            }
-            else
-            {
-                std::size_t last_index{columns.size() - 1};
-
-                for (std::size_t i{}; i < columns.size(); ++i)
-                {
-                    m_query << columns[i];
-
-                    // Add comma to all except last
-                    if (i < last_index)
-                    {
-                        m_query << ", ";
-                    }
-                }
-            }
-
-            m_query << " FROM " << table;
-
-            return *this;
-        }
+        virtual QueryBuilder& select(std::string_view table, std::initializer_list<std::string_view> columns);
+        virtual QueryBuilder& select(std::string_view table, const std::vector<std::string_view>& columns);
         /// @}
 
         /// @brief Start building an INSERT query.
@@ -128,62 +67,8 @@ namespace kouta::db::query
         /// @param[in] table                Table in which to insert data.
         /// @param[in] columns              Set of columns to insert.
         /// @{
-        virtual QueryBuilder& insert(std::string_view table, std::initializer_list<ColumnPair> columns)
-        {
-            return insert(table, std::vector<ColumnPair>{columns});
-        }
-
-        virtual QueryBuilder& insert(std::string_view table, const std::vector<ColumnPair>& columns)
-        {
-            m_query = std::ostringstream{};
-
-            m_query << "INSERT INTO " << table << " (";
-
-            // Columns
-            std::size_t last_index{columns.size() - 1};
-
-            for (std::size_t i{}; i < columns.size(); ++i)
-            {
-                m_query << columns[i].first;
-
-                // Add comma to all except last
-                if (i < last_index)
-                {
-                    m_query << ", ";
-                }
-            }
-
-            m_query << ") VALUES (";
-
-            // Placeholders
-            for (std::size_t i{}; i < columns.size(); ++i)
-            {
-                if (columns[i].second.empty())
-                {
-                    // Use column name for placeholder
-                    m_query << ":" << columns[i].first;
-                }
-                else if (!columns[i].second.starts_with(":"))
-                {
-                    // User forgot placeholder mark
-                    m_query << ":" << columns[i].second;
-                }
-                else
-                {
-                    m_query << columns[i].second;
-                }
-
-                // Add comma to all except last
-                if (i < last_index)
-                {
-                    m_query << ", ";
-                }
-            }
-
-            m_query << ") ";
-
-            return *this;
-        }
+        virtual QueryBuilder& insert(std::string_view table, std::initializer_list<ColumnPair> columns);
+        virtual QueryBuilder& insert(std::string_view table, const std::vector<ColumnPair>& columns);
         /// @}
 
         /// @brief Start building an UPDATE query.
@@ -197,47 +82,8 @@ namespace kouta::db::query
         /// @param[in] table                Table in which to update data.
         /// @param[in] columns              Set of columns to update.
         /// @{
-        virtual QueryBuilder& update(std::string_view table, std::initializer_list<ColumnPair> columns)
-        {
-            return update(table, std::vector<ColumnPair>{columns});
-        }
-
-        virtual QueryBuilder& update(std::string_view table, const std::vector<ColumnPair>& columns)
-        {
-            m_query = std::ostringstream{};
-
-            m_query << "UPDATE " << table << " SET ";
-
-            std::size_t last_index{columns.size() - 1};
-
-            for (std::size_t i{}; i < columns.size(); ++i)
-            {
-                m_query << columns[i].first << " = ";
-
-                if (columns[i].second.empty())
-                {
-                    // Use column name for placeholder
-                    m_query << ":" << columns[i].first;
-                }
-                else if (!columns[i].second.starts_with(":"))
-                {
-                    // User forgot placeholder mark
-                    m_query << ":" << columns[i].second;
-                }
-                else
-                {
-                    m_query << columns[i].second;
-                }
-
-                // Add comma to all except last
-                if (i < last_index)
-                {
-                    m_query << ", ";
-                }
-            }
-
-            return *this;
-        }
+        virtual QueryBuilder& update(std::string_view table, std::initializer_list<ColumnPair> columns);
+        virtual QueryBuilder& update(std::string_view table, const std::vector<ColumnPair>& columns);
         /// @}
 
         /// @brief Start building a DELETE query.
@@ -245,14 +91,7 @@ namespace kouta::db::query
         /// @note This will discard any previous query.
         ///
         /// @param[in] table                Table in which to delete data.
-        /// @{
-        virtual QueryBuilder& erase(std::string_view table)
-        {
-            m_query = std::ostringstream{};
-            m_query << "DELETE FROM " << table;
-            return *this;
-        }
-        /// @}
+        virtual QueryBuilder& erase(std::string_view table);
 
         /// @brief Add a WHERE clause.
         ///
@@ -261,64 +100,20 @@ namespace kouta::db::query
         /// builder function has been called, will result in the conditional clauses.
         ///
         /// @param[in] builder              Function in which the clause will be built. Receives a @ref WhereBuilder.
-        QueryBuilder& where(std::function<void(WhereBuilder&)>&& builder)
-        {
-            WhereBuilder whereBuilder{};
-            builder(whereBuilder);
-
-            m_query << " WHERE " << whereBuilder.build();
-            return *this;
-        }
+        QueryBuilder& where(std::function<void(WhereBuilder&)>&& builder);
 
         /// @brief Add a simple JOIN clause.
         ///
         /// @param[in] table            Name of the table to join.
         /// @param[in] condition        Joining condition. Set to empty string to have the database figure it out.
-        virtual QueryBuilder& join(std::string_view table, std::string_view condition)
-        {
-            m_query << " JOIN " << table;
-
-            if (!condition.empty())
-            {
-                m_query << " ON " << condition;
-            }
-
-            return *this;
-        }
+        virtual QueryBuilder& join(std::string_view table, std::string_view condition);
 
         /// @brief Add an ORDER BY clause.
         ///
         /// @param[in] ordering             Pairs of column name and order for the specified column.
         /// @{
-        virtual QueryBuilder& order_by(std::initializer_list<std::pair<std::string_view, Order>> ordering)
-        {
-            return order_by(std::vector<std::pair<std::string_view, Order>>{ordering});
-        }
-
-        virtual QueryBuilder& order_by(const std::vector<std::pair<std::string_view, Order>>& ordering)
-        {
-            if (ordering.empty())
-            {
-                return *this;
-            }
-
-            m_query << " ORDER BY ";
-
-            std::size_t last_index{ordering.size() - 1};
-
-            for (std::size_t i{}; i < ordering.size(); ++i)
-            {
-                m_query << ordering[i].first << " " << ((ordering[i].second == Order::Descending) ? "DESC" : "ASC");
-
-                // Add comma to all except last
-                if (i < last_index)
-                {
-                    m_query << ", ";
-                }
-            }
-
-            return *this;
-        }
+        virtual QueryBuilder& order_by(std::initializer_list<std::pair<std::string_view, Order>> ordering);
+        virtual QueryBuilder& order_by(const std::vector<std::pair<std::string_view, Order>>& ordering);
         /// @}
 
         /// @brief Limit the number of results in a query.
@@ -328,11 +123,7 @@ namespace kouta::db::query
         /// overriden in order to adapt it to backend-specific behaviour.
         ///
         /// @param[in] max_rows         Maximum number of rows to retrieve.
-        virtual QueryBuilder& limit(std::size_t max_rows)
-        {
-            m_query << " LIMIT " << std::to_string(max_rows);
-            return *this;
-        }
+        virtual QueryBuilder& limit(std::size_t max_rows);
 
         /// @brief Paginate a query.
         ///
@@ -342,11 +133,7 @@ namespace kouta::db::query
         ///
         /// @param[in] page             Page index to fetch (zero-indexed).
         /// @param[in] page_size        Number of items to fit in a page (at most).
-        virtual QueryBuilder& paginate(std::size_t page, std::size_t page_size)
-        {
-            m_query << " LIMIT " << std::to_string(page_size) << " OFFSET " << std::to_string(page * page_size);
-            return *this;
-        }
+        virtual QueryBuilder& paginate(std::size_t page, std::size_t page_size);
 
     protected:
         /// @brief Built query.

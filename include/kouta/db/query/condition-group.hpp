@@ -44,145 +44,52 @@ namespace kouta::db::query
         ConditionGroup() = default;
 
         // Copyable
-        ConditionGroup(const ConditionGroup& other)
-        {
-            m_has_conditions = other.m_has_conditions;
-            m_conditions.str("");
-            m_conditions << other.m_conditions.str();
-        }
-
-        ConditionGroup& operator=(const ConditionGroup& other)
-        {
-            m_has_conditions = other.m_has_conditions;
-            m_conditions.str("");
-            m_conditions << other.m_conditions.str();
-
-            return *this;
-        }
+        ConditionGroup(const ConditionGroup& other);
+        ConditionGroup& operator=(const ConditionGroup& other);
 
         // Movable
         ConditionGroup(ConditionGroup&&) = default;
         ConditionGroup& operator=(ConditionGroup&&) = default;
 
         /// @brief Determine whether the builder has any conditions
-        explicit operator bool() const noexcept
-        {
-            return m_has_conditions;
-        }
+        explicit operator bool() const noexcept;
 
         virtual ~ConditionGroup() = default;
 
         /// @brief Build the final SQL condition group for the query.
-        std::string build() const
-        {
-            return std::format("({})", m_conditions.str());
-        }
+        std::string build() const;
 
         /// @brief Add an AND condition.
         ///
         /// @param[in] condition            Condition to add.
-        virtual ConditionGroup& and_(std::string_view condition)
-        {
-            if (m_has_conditions)
-            {
-                m_conditions << " AND ";
-            }
-
-            m_conditions << condition;
-            m_has_conditions = true;
-
-            return *this;
-        }
+        virtual ConditionGroup& and_(std::string_view condition);
 
         /// @brief Add a parameterized AND condition.
         ///
         /// @param[in] item             Item that must meet the condition.
         /// @param[in] condition        Condition that must be met.
         /// @param[in] value            Value related to the condition.
-        virtual ConditionGroup& and_(std::string_view item, std::string_view condition, const ValueType& value)
-        {
-            if (m_has_conditions)
-            {
-                m_conditions << " AND ";
-            }
-
-            m_conditions << item << " " << condition << " " << parse_value_type(value);
-            m_has_conditions = true;
-
-            return *this;
-        }
+        virtual ConditionGroup& and_(std::string_view item, std::string_view condition, const ValueType& value);
 
         /// @brief Add an OR condition.
         ///
         /// @param[in] condition            Condition to add.
-        virtual ConditionGroup& or_(std::string_view condition)
-        {
-            if (m_has_conditions)
-            {
-                m_conditions << " OR ";
-            }
-
-            m_conditions << condition;
-            m_has_conditions = true;
-
-            return *this;
-        }
+        virtual ConditionGroup& or_(std::string_view condition);
 
         /// @brief Add a parameterized OR condition.
         ///
         /// @param[in] item             Item that must meet the condition.
         /// @param[in] condition        Condition that must be met.
         /// @param[in] value            Value related to the condition.
-        virtual ConditionGroup& or_(std::string_view item, std::string_view condition, const ValueType& value)
-        {
-            if (m_has_conditions)
-            {
-                m_conditions << " OR ";
-            }
-
-            m_conditions << item << " " << condition << " " << parse_value_type(value);
-            m_has_conditions = true;
-
-            return *this;
-        }
+        virtual ConditionGroup& or_(std::string_view item, std::string_view condition, const ValueType& value);
 
         /// @brief Add an IN condition.
         ///
         /// @param[in] column           Column whose value should be in the set of values.
         /// @param[in] values           Values that should contain the column. May be raw values, or placeholders.
         /// @{
-        ConditionGroup& in(std::string_view column, std::initializer_list<ValueType> values)
-        {
-            return in(column, std::vector<ValueType>{values});
-        }
-
-        ConditionGroup& in(std::string_view column, const std::vector<ValueType>& values)
-        {
-            if (m_has_conditions)
-            {
-                m_conditions << " AND ";
-            }
-
-            m_has_conditions = true;
-
-            m_conditions << column << " IN (";
-
-            std::size_t last_index = values.size() - 1;
-
-            for (std::size_t i{}; i < values.size(); ++i)
-            {
-                m_conditions << parse_value_type(values[i]);
-
-                if (i < last_index)
-                {
-                    // Add comma to all except last
-                    m_conditions << ", ";
-                }
-            }
-
-            m_conditions << ")";
-            return *this;
-        }
+        ConditionGroup& in(std::string_view column, std::initializer_list<ValueType> values);
+        ConditionGroup& in(std::string_view column, const std::vector<ValueType>& values);
         /// @}
 
         /// @brief Add a NOT IN condition.
@@ -190,38 +97,8 @@ namespace kouta::db::query
         /// @param[in] column           Column whose value should be in the set of values.
         /// @param[in] values           Values that should contain the column. May be raw values, or placeholders.
         /// @{
-        ConditionGroup& not_in(std::string_view column, std::initializer_list<ValueType> values)
-        {
-            return not_in(column, std::vector<ValueType>{values});
-        }
-
-        ConditionGroup& not_in(std::string_view column, const std::vector<ValueType>& values)
-        {
-            if (m_has_conditions)
-            {
-                m_conditions << " AND ";
-            }
-
-            m_has_conditions = true;
-
-            m_conditions << column << " NOT IN (";
-
-            std::size_t last_index = values.size() - 1;
-
-            for (std::size_t i{}; i < values.size(); ++i)
-            {
-                m_conditions << parse_value_type(values[i]);
-
-                if (i < last_index)
-                {
-                    // Add comma to all except last
-                    m_conditions << ", ";
-                }
-            }
-
-            m_conditions << ")";
-            return *this;
-        }
+        ConditionGroup& not_in(std::string_view column, std::initializer_list<ValueType> values);
+        ConditionGroup& not_in(std::string_view column, const std::vector<ValueType>& values);
         /// @}
 
     private:
@@ -230,26 +107,7 @@ namespace kouta::db::query
         /// @param[in] value        Value to parse.
         ///
         /// @returns String representation. String values are returned as-is.
-        std::string parse_value_type(const ValueType& value)
-        {
-            return std::visit(
-                [](auto&& arg)
-                {
-                    using T = std::decay_t<decltype(arg)>;
-
-                    if constexpr (std::is_integral_v<T> || std::is_floating_point_v<T>)
-                    {
-                        // Numeric value
-                        return std::to_string(arg);
-                    }
-                    else
-                    {
-                        // String value
-                        return arg;
-                    }
-                },
-                value);
-        }
+        std::string parse_value_type(const ValueType& value);
 
         bool m_has_conditions;
         std::ostringstream m_conditions;

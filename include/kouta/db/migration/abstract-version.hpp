@@ -33,10 +33,7 @@ namespace kouta::db::migration
         /// This method should be overriden in order to implement the upgrade behaviour.
         ///
         /// @returns true if the upgrade succeeded (default), otherwise false.
-        virtual bool upgrade(soci::session& session)
-        {
-            return true;
-        }
+        virtual bool upgrade(soci::session& session);
 
         /// @brief Downgrade method.
         ///
@@ -44,9 +41,6 @@ namespace kouta::db::migration
         /// This method should be overriden in order to implement the downgrade behaviour.
         ///
         /// @returns true if the downrade succeeded (default), otherwise false.
-        virtual bool downgrade(soci::session& session)
-        {
-            return true;
-        }
+        virtual bool downgrade(soci::session& session);
     };
 }  // namespace kouta::db::migration

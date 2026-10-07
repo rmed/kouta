@@ -1,6 +1,7 @@
 #pragma once
 
 #include <format>
+#include <functional>
 
 #include <soci/connection-pool.h>
 #include <soci/error.h>
@@ -30,11 +31,7 @@ namespace kouta::db
         using BackendErrorHandler = std::function<std::pair<ResultCode, int>(const soci::soci_error*)>;
 
         /// @brief Default constructor.
-        AbstractAdapter()
-            : m_client{nullptr}
-            , m_backend_error_handler{std::bind_front(&AbstractAdapter::default_backend_error_handler, this)}
-        {
-        }
+        AbstractAdapter();
 
         // Copyable
         AbstractAdapter(const AbstractAdapter&) = default;
@@ -52,10 +49,7 @@ namespace kouta::db
         /// It is dangerous to modify the client while the adapter is performing work.
         ///
         /// @param[in] client           Pointer to the client. Set to `nullptr` to disable the adapter.
-        void set_client(Client* client)
-        {
-            m_client = client;
-        }
+        void set_client(Client* client);
 
         /// @brief Set the specialized backend error handler function.
         ///
@@ -67,18 +61,7 @@ namespace kouta::db
         /// default_backend_error_handler.
         ///
         /// @param[in] handler              Handler to use.
-        void set_backend_error_handler(BackendErrorHandler&& handler)
-        {
-            if (handler)
-            {
-                m_backend_error_handler = handler;
-            }
-            else
-            {
-                // Use default function
-                m_backend_error_handler = std::bind_front(&AbstractAdapter::default_backend_error_handler, this);
-            }
-        }
+        void set_backend_error_handler(BackendErrorHandler&& handler);
 
     protected:
         /// @brief Obtain a pointer to the client.
@@ -86,25 +69,14 @@ namespace kouta::db
         /// @note The client must have been initialized beforehand via the @ref set_client() method.
         ///
         /// @returns Pointer to the client if initialized, `nullptr` otherwise.
-        Client* client()
-        {
-            return m_client;
-        }
+        Client* client();
 
         /// @brief Obtain a pointer to the connection pool.
         ///
         /// @note The client must have been initialized beforehand via the @ref set_client() method.
         ///
         /// @returns Pointer to the connection pool if initialized, `nullptr` otherwise.
-        Pool* pool()
-        {
-            if (m_client == nullptr)
-            {
-                return nullptr;
-            }
-
-            return m_client->pool();
-        }
+        Pool* pool();
 
         /// @brief Run a query/statement through the pool.
         ///
@@ -199,6 +171,12 @@ namespace kouta::db
             }
             catch (const std::runtime_error& e)
             {
+                log_error(std::format("Runtime error encountered: {}", e.what()));
+
+                return {ResultCode::UnknownError};
+            }
+            catch (const std::exception& e)
+            {
                 log_error(std::format("Standard exception encountered: {}", e.what()));
 
                 return {ResultCode::UnknownError};
@@ -219,10 +197,7 @@ namespace kouta::db
         /// @param[in] e            Caught exception.
         ///
         /// @returns Pair containing UnknownError as result code.
-        std::pair<ResultCode, int> default_backend_error_handler(const soci::soci_error* /*e*/)
-        {  // Defaults to unknown error
-            return std::make_pair(ResultCode::UnknownError, 0);
-        }
+        std::pair<ResultCode, int> default_backend_error_handler(const soci::soci_error* /*e*/);
 
         /// @brief Pointer to the database client used.
         Client* m_client;

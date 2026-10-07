@@ -14,9 +14,10 @@ include(GNUInstallDirs)
 
 # Options
 option(KOUTA_BUILD_TESTS "Enable compilation of tests" OFF)
+option(KOUTA_IGNORE_SOCI_CMAKE "Ignore the CMake helper when attempting to find SOCI and hope for the best" ON)
 
 # Third-party module versions required
-set(SOCI_MIN_VERSION "4.1")
+set(SOCI_MIN_VERSION "4")
 
 # Paths
 set(_kouta_include_dir "${PROJECT_SOURCE_DIR}/include")
@@ -76,6 +77,44 @@ target_include_directories(kouta_async
 )
 
 target_link_libraries(kouta_async PUBLIC kouta_callback)
+
+# Kouta database library
+#
+# Requires:
+#
+# - SOCI 4
+find_package(SOCI ${SOCI_MIN_VERSION})
+
+if(SOCI_FOUND OR KOUTA_IGNORE_SOCI_CMAKE)
+    add_library(kouta_db
+        SHARED
+            "${_kouta_src_dir}/db/abstract-adapter.cpp"
+            "${_kouta_src_dir}/db/client.cpp"
+            "${_kouta_src_dir}/db/migration/migration-manager.cpp"
+            "${_kouta_src_dir}/db/migration/abstract-version.cpp"
+            "${_kouta_src_dir}/db/query/query-builder.cpp"
+            "${_kouta_src_dir}/db/query/where-builder.cpp"
+            "${_kouta_src_dir}/db/query/condition-group.cpp"
+    )
+
+    add_library("kouta::db" ALIAS kouta_db)
+
+    target_include_directories(kouta_db
+        PUBLIC
+            ${_kouta_include_dir}
+    )
+
+    # Prefer linking against CMake target if possible
+    if (SOCI_FOUND)
+        target_link_libraries(kouta_db
+            SOCI::Core
+        )
+    else()
+        target_link_libraries(kouta_db
+            soci_core
+        )
+    endif()
+endif()
 
 # Kouta binary parsing library
 #
