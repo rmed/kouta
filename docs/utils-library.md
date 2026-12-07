@@ -1,10 +1,10 @@
-# Utils package {#docs-utils}
+# Utils library {#docs-utils}
 
-The utils package provides some common utilities that may be reused internally or externally.
+The utils library provides some common utilities that may be reused internally or externally.
 
 ## EnumSet
 
-Implemented in kouta::utils::EnumSet.
+Implemented in `kouta::utils::EnumSet`.
 
 The `EnumSet` is a specialization of `std::bitset` that allows **using enumerations in order to refer to specific bits**.
 
@@ -39,7 +39,7 @@ set.set(1);
 
 ## Logger-aware classes
 
-Implemented in kouta::utils::LoggerAware.
+Implemented in `kouta::utils::LoggerAware`.
 
 The `LoggerAware` abstract class facilitates basic integration of library code with an application logger via the `ILogger` interface (kouta::utils::ILogger). For instance, the following may be an implementation of the interface to be able to log messages via `spdlog`:
 

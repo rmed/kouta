@@ -1,17 +1,24 @@
 # Kouta
 
-A small asynchronous application framework based on Boost/Asio, with components that can be reused accross different projects.
+A small C++20 framework with components that can be reused accross different projects.
 
-**Requires C++20**.
+## Libraries
+
+The following libraries are available:
+
+- Asynchronous library (`kouta::async`): Provides the basic building blocks for an asynchronous application (event loop access and callbacks).
+- Database library (`kouta::db`): A database abstraction layer based on SOCI.
+- Parsing library (`kouta::parsing`): Binary packing/parsing functionalities.
+- Utilities library (`kouta::utils`): Provides useful utilities such as a logger abstraction or an enumeration-supporting bitset.
 
 ## Building
 
-Kouta requires the following libraries:
+Kouta requires the following third-party libraries:
 
-- [CMake](https://cmake.org/) >= `3.18`
-- [Boost](https://www.boost.org/) >= `1.74.0`
-- [Asio](https://think-async.com/Asio)>= `1.18.0` (if standalone Asio is used via the `KOUTA_STANDALONE_ASIO` option).
-- [SOCI](https://github.com/SOCI/soci) >= `4.1` (for the database module)
+- [Asio](https://think-async.com/Asio) `1.38.2` for `kouta::async` (included in `third-party/` submodule).
+- [Boost.Config](https://www.boost.org/doc/libs/latest/libs/config/doc/html/index.html) `1.92.0` for `kouta::parsing` (included in `third-party/` submodule).
+- [Boost.Endian](https://www.boost.org/doc/libs/latest/libs/endian/doc/html/endian.html) `1.92.0` for `kouta::parsing` (included in `third-party/` submodule).
+- [SOCI](https://github.com/SOCI/soci) >= `4.0.3` for `kouta::db`. Note that, if the OS package does not provide a CMake helper for SOCI, but it does provide the library, CMake can be configured to attempt to link against SOCI library in the system's path via the `KOUTA_IGNORE_SOCI_CMAKE` CMake option.
 
 ```
 $ mkdir build && cd build
@@ -19,9 +26,7 @@ $ cmake ..
 $ cmake --build .
 ```
 
-The library can be built statically or as a shared library (configurable via the `KOUTA_BUILD_SHARED`). In addition, there are targets exposing a **header-only** interface, which may be identified by the suffix `-header`.
-
-
+All libraries are provided as **shared libraries**.
 
 ## Documentation
 
@@ -38,11 +43,7 @@ The resulting HTML documentation can be found in `docs/html`.
 Tests are implemented using [GoogleTest](https://github.com/google/googletest) and can be compiled after enabling the `KOUTA_BUILD_TESTS` option in CMake
 
 ```
-# Static/Shared library version
 $ cmake --build build --target kouta-tests
-
-# Header-only version
-$ cmake --build build --target kouta-tests-header
 ```
 
-The above command will result in the binaries `build/tests/kouta-tests` and `build/tests/kouta-tests-header` respectively, which can be executed to run all the test cases.
+The above command will generate the binary `build/tests/kouta-tests` which can be executed to run all the test cases.
