@@ -49,7 +49,7 @@ Available targets:
 | `kouta::callback` | Only using the callback wrappers (header-only). |
 | `kouta::parsing` | Using `Parser`/`Packer`. |
 | `kouta::utils` | Using `EnumSet` or the logger interfaces directly. |
-| `kouta::db` | Using the database library. SOCI must be available, and the target is only defined when SOCI is found or `KOUTA_IGNORE_SOCI_CMAKE` is enabled. |
+| `kouta::db` | Using the database library. SOCI `>= 4.1.1` must be available, and the target is only defined when SOCI is found or `KOUTA_IGNORE_SOCI_CMAKE` is enabled. |
 
 For the database library, also link `kouta::utils` because the database classes derive from `kouta::utils::LoggerAware`:
 
@@ -58,9 +58,10 @@ target_link_libraries(my_app
     PRIVATE
         kouta::db
         kouta::utils
-        SOCI::SQLite3
 )
 ```
+
+Link a SOCI backend (for example `SOCI::SQLite3`) only when the application uses backend-specific SOCI APIs directly. The backend error handlers use SOCI's core error interface, and `Client::connect_sqlite()` can load the backend at runtime when SOCI provides dynamic backend loading.
 
 ## Minimal application
 

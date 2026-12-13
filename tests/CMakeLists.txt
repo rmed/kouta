@@ -38,16 +38,11 @@ if(KOUTA_BUILD_TESTS)
             list(APPEND _test_libs "kouta_db")
 
             list(APPEND _test_sources
+                "db/test-error-handler.cpp"
                 "db/test-migration.cpp"
                 "db/test-query-builder.cpp"
                 "db/test-sqlite.cpp"
             )
-
-            if(SOCI_FOUND)
-                list(APPEND _extra_libs "SOCI::SQlite3")
-            else()
-                list(APPEND _extra_libs "soci_sqlite3")
-            endif()
         endif()
 
         add_executable(kouta-tests

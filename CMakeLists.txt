@@ -17,7 +17,7 @@ option(KOUTA_BUILD_TESTS "Enable compilation of tests" OFF)
 option(KOUTA_IGNORE_SOCI_CMAKE "Ignore the CMake helper when attempting to find SOCI and hope for the best" ON)
 
 # Third-party module versions required
-set(SOCI_MIN_VERSION "4")
+set(SOCI_MIN_VERSION "4.1.1")
 
 # Paths
 set(_kouta_include_dir "${PROJECT_SOURCE_DIR}/include")

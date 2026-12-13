@@ -13,7 +13,7 @@ All database types live in `kouta::db`, with query utilities in `kouta::db::quer
 
 ## Dependencies and CMake
 
-The library requires SOCI (`soci_core` / `SOCI::Core`). It does not require the SQLite backend at compile time, even though this revision provides a SQLite convenience connection method. To use `connect_sqlite()` at runtime, the application must also link the SOCI SQLite backend.
+The library requires SOCI (`soci_core` / `SOCI::Core`) `>= 4.1.1`. It does not require the SQLite backend at compile time, even though this revision provides a SQLite convenience connection method. To use `connect_sqlite()` at runtime, the SQLite backend must be available; SOCI can load it dynamically when supported. Linking the backend is only necessary when the application uses backend-specific SOCI APIs directly.
 
 The `kouta::db` target is only created when CMake finds SOCI or when `KOUTA_IGNORE_SOCI_CMAKE` is enabled. Database classes also derive from `kouta::utils::LoggerAware`, so applications should link the utils target as well:
 
@@ -22,11 +22,10 @@ target_link_libraries(my_app
     PRIVATE
         kouta::db
         kouta::utils
-        SOCI::SQLite3
 )
 ```
 
-If the system does not provide SOCI's CMake helpers, the equivalent library names are usually `soci_core` and `soci_sqlite3`.
+If the system does not provide SOCI's CMake helpers, the equivalent core library name is usually `soci_core`. A backend such as `SOCI::SQLite3` (or `soci_sqlite3`) is only needed when the application uses that backend's SOCI APIs directly.
 
 ## Results and result codes
 
@@ -277,14 +276,12 @@ public:
 For backend-specific errors, install a handler. The SQLite helper is provided in `kouta/db/error/sqlite.hpp`:
 
 ```cpp
-#include <sqlite3.h>
-
 #include <kouta/db/error/sqlite.hpp>
 
 adapter.set_backend_error_handler(kouta::db::error::sqlite::handler);
 ```
 
-Include `<sqlite3.h>` before the helper header: SOCI deliberately does not expose SQLite's `SQLITE_*` constants, and the handler uses them to translate constraint violations into `ResultCode::ConstraintViolation`.
+The helper uses SOCI's backend-agnostic error interface and does not require `<soci/sqlite3/soci-sqlite3.h>` or linking the SQLite backend. It translates SQLite constraint violations into `ResultCode::ConstraintViolation` and reports other SQLite errors as `ResultCode::DatabaseBackendError`.
 
 If the client has not been initialized, `session_run()` logs an error and returns `{ResultCode::ConnectionError}` without executing the functor.
 
@@ -294,7 +291,6 @@ If the client has not been initialized, `session_run()` logs an error and return
 #include <iostream>
 #include <string>
 
-#include <sqlite3.h>
 #include <soci/soci.h>
 
 #include <kouta/db/abstract-adapter.hpp>

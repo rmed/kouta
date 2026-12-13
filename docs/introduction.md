@@ -37,7 +37,7 @@ Notes:
 | [Asio](https://think-async.com/Asio) | `1.38.2` | `kouta::async` | Included in the `third-party/` submodule. |
 | [Boost.Config](https://www.boost.org/doc/libs/latest/libs/config/doc/html/index.html) | `1.92.0` | `kouta::parsing` | Included in the `third-party/` submodule. |
 | [Boost.Endian](https://www.boost.org/doc/libs/latest/libs/endian/doc/html/endian.html) | `1.92.0` | `kouta::parsing` | Included in the `third-party/` submodule. |
-| [SOCI](https://github.com/SOCI/soci) | `>= 4.0.3` | `kouta::db` | Must be provided by the system or the application. The SQLite backend is used by the examples. |
+| [SOCI](https://github.com/SOCI/soci) | `>= 4.1.1` | `kouta::db` | Must be provided by the system or the application. The SQLite backend is used by the examples. |
 
 Make sure the submodules are initialized before building:
 
@@ -87,18 +87,17 @@ target_link_libraries(my_app
 
 The include directories are propagated by the targets; there is no need to add `include/kouta` manually.
 
-If the application uses the database library and the system provides SOCI's CMake helpers, link the SQLite backend as well:
+If the application uses the database library, link `kouta::utils` as well:
 
 ```cmake
 target_link_libraries(my_app
     PRIVATE
         kouta::db
         kouta::utils
-        SOCI::SQLite3
 )
 ```
 
-When only the plain SOCI libraries are available, the equivalent names are usually `soci_core` and `soci_sqlite3`.
+Link the SQLite backend (for example `SOCI::SQLite3`, or `soci_sqlite3` when only the plain SOCI libraries are available) only if the application uses backend-specific SOCI APIs directly. The backend error handlers use SOCI's core error interface, and `Client::connect_sqlite()` can load the backend at runtime when SOCI provides dynamic backend loading.
 
 ## Documentation
 

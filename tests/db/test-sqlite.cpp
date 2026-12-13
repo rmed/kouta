@@ -2,7 +2,6 @@
 
 #include <gtest/gtest.h>
 #include <gmock/gmock.h>
-#include <sqlite3.h>
 
 #include <kouta/db/client.hpp>
 #include <kouta/db/error/sqlite.hpp>
@@ -201,6 +200,31 @@ namespace kouta::tests::db
 
             ASSERT_EQ(result.code, ResultCode::SystemError);
             ASSERT_EQ(result.error_detail, 0);
+        }
+    }
+
+    /// @brief Test the SQLite error handler with a constraint violation.
+    ///
+    /// @details
+    /// The test succeeds if the SQLite constraint result code is translated correctly.
+    TEST(DbTest, SqliteErrorHandlerConstraint)
+    {
+        soci::session session{"sqlite3", ":memory:"};
+
+        session << "CREATE TABLE table1(id INTEGER PRIMARY KEY)";
+        session << "INSERT INTO table1(id) VALUES(1)";
+
+        try
+        {
+            session << "INSERT INTO table1(id) VALUES(1)";
+            FAIL() << "Expected a SQLite constraint violation";
+        }
+        catch (const soci::soci_error& e)
+        {
+            const std::pair<ResultCode, int> result{error::sqlite::handler(&e)};
+
+            ASSERT_EQ(result.first, ResultCode::ConstraintViolation);
+            ASSERT_EQ(result.second, 0);
         }
     }
 
