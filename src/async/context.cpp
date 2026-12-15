@@ -2,6 +2,8 @@
 
 #include <asio/post.hpp>
 
+#include <utility>
+
 namespace kouta::async
 {
     Context::Context()
@@ -31,6 +33,6 @@ namespace kouta::async
 
     void Context::post(PostableHandler&& handler)
     {
-        asio::post(m_impl->asio_context.get_executor(), handler);
+        asio::post(m_impl->asio_context.get_executor(), std::move(handler));
     }
 }  // namespace kouta::async

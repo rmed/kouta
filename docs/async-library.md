@@ -140,7 +140,7 @@ public:
 };
 ```
 
-Arguments are **copied** before being passed to the event loop. This is what makes posting from another thread safe, but it also means that non-copyable types cannot be posted directly. Avoid raw pointers, `std::span`, and other non-owning views unless the referenced data is guaranteed to remain alive until the event runs.
+Arguments must be owned by the posted event. Value-type arguments are moved when possible (temporaries or `std::move`), while lvalue and reference arguments are copied. This is what makes posting from another thread safe, but it also means that non-copyable types cannot be posted directly. Avoid raw pointers, `std::span`, and other non-owning views unless the referenced data is guaranteed to remain alive until the event runs.
 
 Posted events are queued rather than executed immediately. Work queued earlier on a single-threaded event loop is normally dispatched first, but do not rely on ordering across threads: each `post()` is independent.
 
@@ -187,7 +187,7 @@ auto* worker = new Worker{&root};
 A component is a safe target for cross-thread posting. Calling `component.post(...)` schedules the operation on the component's event loop, even if the calling thread belongs to a different loop.
 
 ```cpp
-// Can be called from any thread. The arguments are copied.
+// Can be called from any thread. The posted event owns its arguments.
 worker.post(&Worker::handle, 42);
 ```
 
@@ -442,7 +442,7 @@ kouta::async::DeferredCallback<int, const std::string&> callback{&receiver, &Rec
 callback(7, "hello");
 ```
 
-The same argument-copying rules as `Component::post()` apply: arguments are copied, the target object must outlive the callback, and non-owning views should be avoided.
+The same argument-ownership rules as `Component::post()` apply: value arguments are moved when possible, reference arguments are copied, the target object must outlive the callback, and non-owning views should be avoided.
 
 See @ref docs-callback "Callback library" for the rest of the callback types.
 
@@ -452,7 +452,7 @@ See @ref docs-callback "Callback library" for the rest of the callback types.
 - `Root::run()` blocks that thread until the loop is stopped.
 - `Branch::run()` starts a second thread and returns immediately.
 - Posting is thread-safe; the handler always runs in the destination context's thread.
-- Posted arguments are copied. The destination object must remain alive until the event runs.
+- Posted arguments are owned by the event: value arguments are moved when possible and reference arguments are copied. The destination object must remain alive until the event runs.
 - A parent must outlive its children.
 - Do not mix stack- and heap-allocated components unless the lifetimes are guaranteed to be compatible.
 - A `Timer` callback runs in its parent's event loop.

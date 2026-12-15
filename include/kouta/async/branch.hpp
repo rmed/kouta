@@ -1,6 +1,7 @@
 #pragma once
 
 #include <thread>
+#include <utility>
 
 #include "root.hpp"
 
@@ -105,7 +106,8 @@ namespace kouta::async
         /// @details
         /// This is a pass-through to the @ref Component::post() method of the wrapped component.
         ///
-        /// @warning Arguments are **copied** before being passed to the event loop.
+        /// @warning Value-type arguments are moved into the posted event when possible; lvalue and reference arguments
+        /// are copied.
         ///
         /// @tparam TArgs               Types of the arguments that the method accepts.
         /// @tparam TMethodArgs         Types of the arguments that the method accepts.
@@ -116,7 +118,7 @@ namespace kouta::async
         template<class... TMethodArgs, class... TArgs>
         void post(void (WrappedComponent::*method)(TMethodArgs...), TArgs... args)
         {
-            m_component.post(method, args...);
+            m_component.post(method, std::forward<TArgs>(args)...);
         }
 
         /// @brief Inherit @ref Root::post() to allow posting events to the branch itself.

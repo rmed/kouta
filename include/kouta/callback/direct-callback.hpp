@@ -1,5 +1,7 @@
 #pragma once
 
+#include <utility>
+
 #include "abstract-callback.hpp"
 
 namespace kouta::callback
@@ -101,7 +103,7 @@ namespace kouta::callback
         explicit DirectCallback(DirectCallback::Callable&& callable)
             : AbstractCallback<TArgs...>{}
         {
-            this->set_callable(callable);
+            this->set_callable(std::move(callable));
         }
         /// @}
     };

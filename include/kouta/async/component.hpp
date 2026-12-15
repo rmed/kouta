@@ -1,6 +1,7 @@
 #pragma once
 
 #include <set>
+#include <utility>
 
 #include "context.hpp"
 
@@ -54,7 +55,8 @@ namespace kouta::async
         /// This allows other components, even those residing in another thread/event loop, to post a method call to
         /// this specific component.
         ///
-        /// @warning Arguments are **copied** before being passed to the event loop.
+        /// @warning Value-type arguments are moved into the posted event when possible; lvalue and reference arguments
+        /// are copied.
         ///
         /// @tparam TClass              Child class whose method is going to be invoked.
         /// @tparam TMethodArgs         Types of the arguments that the method accepts.
@@ -66,7 +68,7 @@ namespace kouta::async
         void post(void (TClass::*method)(TMethodArgs...), TArgs... args)
         {
             context().post(
-                [this, method, args...]()
+                [this, method, ... args = std::forward<TArgs>(args)]() mutable
                 {
                     (static_cast<TClass*>(this)->*method)(std::move(args)...);
                 });
@@ -78,7 +80,8 @@ namespace kouta::async
         /// This allows other components, even those residing in another thread/event loop, to post a function call to
         /// this specific component.
         ///
-        /// @warning Arguments are **copied** before being passed to the event loop.
+        /// @warning Value-type arguments are moved into the posted event when possible; lvalue and reference arguments
+        /// are copied.
         ///
         /// @tparam TFuncArgs           Types of the arguments that the function accepts.
         /// @tparam TArgs               Types of the arguments provided to the invocation.
@@ -90,7 +93,7 @@ namespace kouta::async
         void post(const std::function<void(TFuncArgs...)>& callable, TArgs... args)
         {
             context().post(
-                [callable = std::move(callable), args...]()
+                [callable, ... args = std::forward<TArgs>(args)]() mutable
                 {
                     callable(std::move(args)...);
                 });
@@ -100,7 +103,7 @@ namespace kouta::async
         void post(std::function<void(TFuncArgs...)>&& callable, TArgs... args)
         {
             context().post(
-                [callable = std::move(callable), args...]()
+                [callable = std::move(callable), ... args = std::forward<TArgs>(args)]() mutable
                 {
                     callable(std::move(args)...);
                 });

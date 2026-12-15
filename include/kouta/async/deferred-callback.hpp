@@ -1,5 +1,7 @@
 #pragma once
 
+#include <utility>
+
 #include "kouta/callback/abstract-callback.hpp"
 
 namespace kouta::async
@@ -11,8 +13,9 @@ namespace kouta::async
     /// said object implements a `post()` method which allows the Callback to deferr the call to its event loop.
     /// This is the case for the @ref Component based architecture of this library.
     ///
-    /// Because calling a deferred Callback posts an event to the destination's thread, **arguments passed to the
-    /// callback must be copied during the call**, meaning that the following types of arguments should not be used
+    /// Because calling a deferred Callback posts an event to the destination's thread, the posted event must own its
+    /// arguments. Value-type arguments are moved when the callback is invoked with an rvalue (or a temporary), whereas
+    /// reference-type arguments are copied. In either case, the following types of arguments should not be used
     /// (or used with much care to prevent invalid memory access or race conditions):
     ///
     /// - Raw pointers
@@ -95,7 +98,7 @@ namespace kouta::async
             this->set_callable(
                 [object, method](TArgs... args)
                 {
-                    object->template post<TClass, TArgs...>(method, args...);
+                    object->template post<TClass, TArgs...>(method, std::forward<TArgs>(args)...);
                 });
         }
 
@@ -121,7 +124,7 @@ namespace kouta::async
             this->set_callable(
                 [object, callable](TArgs... args)
                 {
-                    object->template post<TArgs...>(callable, args...);
+                    object->template post<TArgs...>(callable, std::forward<TArgs>(args)...);
                 });
         }
 
@@ -132,7 +135,7 @@ namespace kouta::async
             this->set_callable(
                 [object, callable = std::move(callable)](TArgs... args)
                 {
-                    object->template post<TArgs...>(callable, args...);
+                    object->template post<TArgs...>(callable, std::forward<TArgs>(args)...);
                 });
         }
         /// @}

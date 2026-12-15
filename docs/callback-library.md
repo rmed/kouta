@@ -178,9 +178,15 @@ bytes_cb(data);
 data.clear();
 ```
 
-### Arguments are copied
+### Argument ownership
 
-A deferred call posts a new event to the destination event loop. To make that safe across threads, the callback arguments are copied before the event is queued. Avoid these argument types unless you can guarantee the lifetime and synchronization of the referenced data:
+A deferred call posts a new event to the destination event loop. The posted event must own its arguments, so the callback's declared argument types decide what happens:
+
+- Value-type arguments are moved into the event when the callback is invoked with an rvalue (or a temporary).
+- Lvalue arguments passed to a value-type callback are copied once, then moved through the posting chain.
+- Reference-type arguments (for example `const std::string&`) are copied, because the event may outlive the caller's expression.
+
+Avoid these argument types unless you can guarantee the lifetime and synchronization of the referenced data:
 
 - raw pointers,
 - non-copyable types,

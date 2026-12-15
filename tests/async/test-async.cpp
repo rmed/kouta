@@ -1,3 +1,6 @@
+#include <cstddef>
+#include <utility>
+
 #include <gtest/gtest.h>
 #include <gmock/gmock.h>
 
@@ -12,6 +15,57 @@
 
 namespace kouta::tests::async
 {
+    namespace
+    {
+        /// @brief Copy-counting value type used to verify argument forwarding.
+        struct CopyCounter
+        {
+            static inline std::size_t copies{0};
+            static inline std::size_t moves{0};
+
+            int value{};
+
+            explicit CopyCounter(int value)
+                : value{value}
+            {
+            }
+
+            CopyCounter(const CopyCounter& other)
+                : value{other.value}
+            {
+                ++copies;
+            }
+
+            CopyCounter(CopyCounter&& other) noexcept
+                : value{other.value}
+            {
+                ++moves;
+                other.value = -1;
+            }
+
+            CopyCounter& operator=(const CopyCounter& other)
+            {
+                value = other.value;
+                ++copies;
+                return *this;
+            }
+
+            CopyCounter& operator=(CopyCounter&& other) noexcept
+            {
+                value = other.value;
+                ++moves;
+                other.value = -1;
+                return *this;
+            }
+
+            static void reset()
+            {
+                copies = 0;
+                moves = 0;
+            }
+        };
+    }  // namespace
+
     /// @brief Mock the Root to provide the event loop and receive callbacks.
     class RootMock : public Root
     {
@@ -21,6 +75,20 @@ namespace kouta::tests::async
         MOCK_METHOD(void, handler_c, (const std::vector<std::uint8_t>& value), ());
         MOCK_METHOD(void, handler_d, (std::thread::id), ());
         MOCK_METHOD(void, handler_delete, (Component*), ());
+
+        void handler_counter(CopyCounter value)
+        {
+            m_counter_value = value.value;
+            stop();
+        }
+
+        int counter_value() const
+        {
+            return m_counter_value;
+        }
+
+    private:
+        int m_counter_value{};
     };
 
     /// @brief Test the behaviour of the empty callback.
@@ -143,6 +211,116 @@ namespace kouta::tests::async
         alarm(1);
         root.run();
         alarm(0);
+    }
+
+    /// @brief A direct callback must move an rvalue argument instead of copying it.
+    ///
+    /// @details
+    /// The test succeeds if invoking the callback with a temporary performs no copies.
+    TEST(AsyncTest, DirectCallbackMovesArguments)
+    {
+        int received{0};
+
+        callback::DirectCallback<CopyCounter> cb{[&received](CopyCounter value)
+                                                 {
+                                                     received = value.value;
+                                                 }};
+
+        CopyCounter::reset();
+        cb(CopyCounter{42});
+
+        EXPECT_EQ(CopyCounter::copies, 0);
+        EXPECT_GT(CopyCounter::moves, 0);
+        EXPECT_EQ(received, 42);
+    }
+
+    /// @brief A deferred callback must move an rvalue argument into the posted event.
+    ///
+    /// @details
+    /// The test succeeds if no copy is made while posting the event or while invoking the callback.
+    TEST(AsyncTest, DeferredCallbackMovesArguments)
+    {
+        RootMock root{};
+        int received{0};
+
+        DeferredCallback<CopyCounter> cb{
+            &root,
+            [&root, &received](CopyCounter value)
+            {
+                received = value.value;
+                root.stop();
+            }};
+
+        CopyCounter::reset();
+        cb(CopyCounter{42});
+
+        // Posting is synchronous, so any copy along the chain already happened
+        EXPECT_EQ(CopyCounter::copies, 0);
+        EXPECT_GT(CopyCounter::moves, 0);
+
+        alarm(1);
+        root.run();
+        alarm(0);
+
+        EXPECT_EQ(CopyCounter::copies, 0);
+        EXPECT_EQ(received, 42);
+    }
+
+    /// @brief A deferred callback must also move arguments posted through a bound method.
+    ///
+    /// @details
+    /// The test succeeds if the method receives the value and no copy is made while posting.
+    TEST(AsyncTest, DeferredCallbackMethodMovesArguments)
+    {
+        RootMock root{};
+        DeferredCallback<CopyCounter> cb{&root, &RootMock::handler_counter};
+
+        CopyCounter::reset();
+        cb(CopyCounter{42});
+
+        EXPECT_EQ(CopyCounter::copies, 0);
+        EXPECT_GT(CopyCounter::moves, 0);
+
+        alarm(1);
+        root.run();
+        alarm(0);
+
+        EXPECT_EQ(CopyCounter::copies, 0);
+        EXPECT_EQ(root.counter_value(), 42);
+    }
+
+    /// @brief Lvalue arguments must still be copied, and the caller's object untouched.
+    ///
+    /// @details
+    /// The test succeeds if the lvalue is copied exactly once and is not moved from.
+    TEST(AsyncTest, DeferredCallbackCopiesLvalueArguments)
+    {
+        RootMock root{};
+        CopyCounter received{0};
+
+        DeferredCallback<CopyCounter> cb{
+            &root,
+            [&root, &received](CopyCounter value)
+            {
+                received = std::move(value);
+                root.stop();
+            }};
+
+        CopyCounter source{42};
+
+        CopyCounter::reset();
+        cb(source);
+
+        EXPECT_EQ(CopyCounter::copies, 1);
+        EXPECT_EQ(source.value, 42);
+
+        alarm(1);
+        root.run();
+        alarm(0);
+
+        EXPECT_EQ(CopyCounter::copies, 1);
+        EXPECT_EQ(source.value, 42);
+        EXPECT_EQ(received.value, 42);
     }
 
     /// @brief Test the behaviour of the callback list.

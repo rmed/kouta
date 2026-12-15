@@ -1,6 +1,7 @@
 #pragma once
 
 #include <functional>
+#include <utility>
 
 namespace kouta::callback
 {
@@ -44,7 +45,7 @@ namespace kouta::callback
         /// @param[in] args             Arguments to provide to the invokation.
         void operator()(TArgs... args) const
         {
-            m_callable(args...);
+            m_callable(std::forward<TArgs>(args)...);
         }
 
     protected:
@@ -63,7 +64,7 @@ namespace kouta::callback
 
         void set_callable(Callable&& callable)
         {
-            m_callable = callable;
+            m_callable = std::move(callable);
         }
         /// @}
 
