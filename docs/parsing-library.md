@@ -5,7 +5,9 @@ The parsing library provides two complementary classes for working with binary d
 - `kouta::parsing::Parser` reads values from an existing byte sequence without owning it.
 - `kouta::parsing::Packer` owns a byte container and appends values to it.
 
-Both classes support integer values of several widths, floating-point values, strings, and raw bytes. Multi-byte values are endian-aware and use `std::endian`.
+Both classes support integer values of several widths, floating-point values, strings, and raw bytes. Multi-byte values are endian-aware and use `std::endian`. Conversion is implemented directly with standard C++20 facilities; no third-party dependency is required.
+
+The generic `extract<T, NBytes>()` and `append<T, NBytes>()` methods accept the byte count as a template argument. For integers, `NBytes` may be smaller than `sizeof(T)`: extraction zero-extends unsigned values and sign-extends signed values, while appending writes the low `NBytes` bytes. For floating-point values, `NBytes` must equal `sizeof(T)` and the host representation must be IEEE 754 (`float`/`double`). Mixed-endian hosts are not supported.
 
 ## Parser
 
@@ -20,6 +22,7 @@ Implemented in `kouta/parsing/parser.hpp` as `kouta::parsing::Parser`.
 | `Parser(const View& view)` | Construct from a span-like byte sequence. |
 | `view()` | Return the underlying `std::span<const std::uint8_t>`. |
 | `size()` | Return the number of bytes in the view. |
+| `extract<T, NBytes = sizeof(T)>(order, offset)` | Extract `NBytes` bytes as a native `T`. |
 | `extract_uint8(offset)` / `extract_int8(offset)` | Read one byte. |
 | `extract_uint16(order, offset)` / `extract_int16(order, offset)` | Read 2 bytes. |
 | `extract_uint24(order, offset)` / `extract_int24(order, offset)` | Read 3 bytes into a 32-bit value. |
@@ -30,6 +33,8 @@ Implemented in `kouta/parsing/parser.hpp` as `kouta::parsing::Parser`.
 | `extract_uint64(order, offset)` / `extract_int64(order, offset)` | Read 8 bytes. |
 | `extract_float(order, offset)` / `extract_double(order, offset)` | Read a floating-point value. |
 | `extract_string(offset, count)` | Read `count` bytes as a string. |
+
+The named `extract_*()` methods are convenience wrappers around `extract<T, NBytes>()`.
 
 All extraction methods throw `std::out_of_range` when the requested range is outside the view. Check `size()` or catch the exception at the framing layer.
 
@@ -88,6 +93,16 @@ auto native_order{std::endian::native == std::endian::little ? std::endian::litt
 auto native_value{parser.extract_uint32(native_order, 0)};
 ```
 
+The generic API allows any supported width to be specified at compile time:
+
+```cpp
+// Read a 24-bit signed value and sign-extend it to std::int32_t
+auto i24{parser.extract<std::int32_t, 3>(std::endian::big, 6)};
+
+// Read a 16-bit unsigned value
+auto u16{parser.extract<std::uint16_t>(std::endian::little, 10)};
+```
+
 To customise string handling, derive from `Parser` and override the virtual method:
 
 ```cpp
@@ -128,6 +143,7 @@ Implemented in `kouta/parsing/packer.hpp` as `kouta::parsing::Packer`.
 | `Packer(std::size_t count)` | Pre-allocate `count` bytes. The container can still grow. |
 | `data()` | Return a reference to the underlying `std::vector<std::uint8_t>`. |
 | `size()` | Return the current number of bytes. |
+| `append<T, NBytes = sizeof(T)>(order, value)` | Append `NBytes` bytes representing a `T`. |
 | `append_uint8(value)` / `append_int8(value)` | Append one byte. |
 | `append_uint16(order, value)` / `append_int16(order, value)` | Append 2 bytes. |
 | `append_uint24(order, value)` / `append_int24(order, value)` | Append the low 3 bytes of a 32-bit value. |
@@ -142,6 +158,8 @@ Implemented in `kouta/parsing/packer.hpp` as `kouta::parsing::Packer`.
 | `append_bytes(first, last)` | Append an iterator range. |
 | `append_bytes(std::initializer_list<std::uint8_t>)` | Append an initializer list. |
 | `append_bytes(const std::span<const std::uint8_t>&)` | Append a span. |
+
+The named `append_*()` methods are convenience wrappers around `append<T, NBytes>()`.
 
 ### Example
 
@@ -195,4 +213,5 @@ Earlier versions of Kouta exposed these types under `kouta::io` with different m
 - namespace `kouta::parsing`,
 - headers `<kouta/parsing/parser.hpp>` and `<kouta/parsing/packer.hpp>`,
 - explicit methods such as `extract_uint16()`, `extract_float()`, `append_uint32()`, and `append_string()`,
+- generic `extract<T, NBytes>()` and `append<T, NBytes>()` methods for specifying the width directly,
 - `std::endian::big` / `std::endian::little` instead of a custom order enum.

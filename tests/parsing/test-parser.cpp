@@ -1,3 +1,4 @@
+#include <bit>
 #include <cstdint>
 #include <vector>
 
@@ -143,5 +144,44 @@ namespace kouta::tests::parsing
         Parser parser{buf};
 
         ASSERT_THROW(parser.extract_uint64(std::endian::big, 2), std::out_of_range);
+    }
+
+    /// @brief Test the generic width-parametrized extraction API.
+    TEST(ParsingTest, ParserGenericApi)
+    {
+        const std::vector<std::uint8_t> unsigned_buf{0x01, 0x02, 0x03};
+        Parser unsigned_parser{unsigned_buf};
+
+        // A 24-bit field occupying the whole buffer must be accepted (bounds check uses NBytes, not sizeof(T)).
+        ASSERT_EQ((unsigned_parser.extract<std::uint32_t, 3>(std::endian::big, 0)), std::uint32_t{0x010203});
+        ASSERT_EQ((unsigned_parser.extract<std::uint32_t, 3>(std::endian::little, 0)), std::uint32_t{0x030201});
+        ASSERT_THROW((unsigned_parser.extract<std::uint32_t, 3>(std::endian::big, 1)), std::out_of_range);
+
+        // Unsigned sub-width values are zero-extended even when the top bit is set.
+        const std::vector<std::uint8_t> high_bit_buf{0x80, 0x00, 0x00};
+        Parser high_bit_parser{high_bit_buf};
+        ASSERT_EQ((high_bit_parser.extract<std::uint32_t, 3>(std::endian::big, 0)), std::uint32_t{0x800000});
+
+        // Signed sub-width values are sign-extended.
+        const std::vector<std::uint8_t> signed_buf{0xFF, 0xD8, 0x8E};
+        Parser signed_parser{signed_buf};
+        ASSERT_EQ((signed_parser.extract<std::int32_t, 3>(std::endian::big, 0)), std::int32_t{-10098});
+
+        const std::vector<std::uint8_t> little_signed_buf{0x8E, 0xD8, 0xFF};
+        Parser little_signed_parser{little_signed_buf};
+        ASSERT_EQ((little_signed_parser.extract<std::int32_t, 3>(std::endian::little, 0)), std::int32_t{-10098});
+
+        // Native order is accepted.
+        const std::vector<std::uint8_t> native_buf{
+            std::endian::native == std::endian::big ? std::uint8_t{0x1D} : std::uint8_t{0x29},
+            std::endian::native == std::endian::big ? std::uint8_t{0x29} : std::uint8_t{0x1D}};
+        Parser native_parser{native_buf};
+        ASSERT_EQ(native_parser.extract<std::uint16_t>(std::endian::native, 0), std::uint16_t{7465});
+
+        // Floating-point conversion preserves the exact bit pattern.
+        const std::vector<std::uint8_t> float_buf{0x42, 0x29, 0x23, 0x88};
+        Parser float_parser{float_buf};
+        ASSERT_EQ(std::bit_cast<std::uint32_t>(float_parser.extract<float>(std::endian::big, 0)),
+                  std::uint32_t{0x42292388});
     }
 }  // namespace kouta::tests::parsing

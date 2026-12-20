@@ -1,10 +1,15 @@
 #pragma once
 
+#include <array>
+#include <bit>
+#include <concepts>
 #include <cstdint>
 #include <initializer_list>
 #include <span>
 #include <string>
 #include <vector>
+
+#include "detail/endian.hpp"
 
 namespace kouta::parsing
 {
@@ -52,6 +57,42 @@ namespace kouta::parsing
         ///
         /// @note This also corresponds to the number of bytes.
         std::size_t size() const;
+
+        /// @brief Append a value of type @p T to the data container.
+        ///
+        /// @details
+        /// Appends @p NBytes bytes representing @p value in the specified byte order. For integers, @p NBytes may
+        /// be smaller than `sizeof(T)`, in which case only the low @p NBytes bytes are appended. For
+        /// floating-point values, @p NBytes must equal `sizeof(T)`.
+        ///
+        /// @tparam T           Type of value to append.
+        /// @tparam NBytes      Number of bytes to append. Defaults to `sizeof(T)`.
+        ///
+        /// @param[in] order    Byte order to use for the appended bytes.
+        /// @param[in] value    The value to append.
+        template<class T, std::size_t NBytes = sizeof(T)>
+        requires detail::SupportedScalar<T>
+        void append(std::endian order, T value)
+        {
+            static_assert(NBytes >= 1 && NBytes <= sizeof(T), "invalid byte count");
+
+            // Encode into bytes first, then append the exact wire width in one operation.
+            std::array<std::uint8_t, NBytes> bytes{};
+
+            if constexpr (std::floating_point<T>)
+            {
+                static_assert(NBytes == sizeof(T), "partial floating-point insertion is not supported");
+
+                // Floating-point values are only written at full object width.
+                detail::store_floating<T>(order, value, bytes.data());
+            }
+            else
+            {
+                detail::store_integer<T>(order, value, bytes.data(), NBytes);
+            }
+
+            m_data.insert(m_data.end(), bytes.begin(), bytes.end());
+        }
 
         /// @brief Append a single byte integer in the data container.
         ///

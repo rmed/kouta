@@ -200,11 +200,6 @@ if(SOCI_FOUND OR KOUTA_IGNORE_SOCI_CMAKE)
 endif()
 
 # Kouta binary parsing library
-#
-# Requires:
-#
-# - boost/endian
-# - boost/config (required by endian)
 add_library(kouta_parsing
     SHARED
         "${_kouta_src_dir}/parsing/packer.cpp"
@@ -216,10 +211,6 @@ add_library("kouta::parsing" ALIAS kouta_parsing)
 target_include_directories(kouta_parsing
     PUBLIC
         ${_kouta_include_dir}
-
-    PRIVATE
-        "${_kouta_third_party_dir}/boost-endian/include"
-        "${_kouta_third_party_dir}/boost-config/include"
 )
 
 

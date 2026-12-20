@@ -37,8 +37,6 @@ Notes:
 | --- | --- | --- | --- |
 | C++20 compiler | C++20 | All libraries | Required for concepts, `std::span`, `std::format`, and designated initializers. |
 | [Asio](https://think-async.com/Asio) | `1.38.2` | `kouta::async` | Included in the `third-party/` submodule. |
-| [Boost.Config](https://www.boost.org/doc/libs/latest/libs/config/doc/html/index.html) | `1.92.0` | `kouta::parsing` | Included in the `third-party/` submodule. |
-| [Boost.Endian](https://www.boost.org/doc/libs/latest/libs/endian/doc/html/endian.html) | `1.92.0` | `kouta::parsing` | Included in the `third-party/` submodule. |
 | [SOCI](https://github.com/SOCI/soci) | `>= 4.0.3` | `kouta::db` | Must be provided by the system or the application. The SQLite backend is used by the examples and, on SOCI < 4.1.1, by the compatibility implementation of the SQLite error handler. |
 
 Make sure the submodules are initialized before building:

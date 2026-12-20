@@ -1,3 +1,4 @@
+#include <bit>
 #include <cstdint>
 #include <vector>
 
@@ -190,5 +191,36 @@ namespace kouta::tests::parsing
         packer.append_bytes(view);
 
         ASSERT_TRUE(std::equal(view.begin(), view.end(), packer.data().begin() + 1));
+    }
+
+    /// @brief Test the generic width-parametrized append API.
+    TEST(ParsingTest, PackerGenericApi)
+    {
+        Packer packer{};
+        packer.append<std::uint32_t, 3>(std::endian::big, std::uint32_t{0x010203});
+        packer.append<std::int32_t, 3>(std::endian::big, std::int32_t{-10098});
+        packer.append<std::uint32_t, 3>(std::endian::little, std::uint32_t{0x010203});
+        packer.append<std::int32_t, 3>(std::endian::little, std::int32_t{-10098});
+
+        const std::vector<std::uint8_t> expected{
+            // 0x010203, big endian
+            0x01, 0x02, 0x03,
+            // -10098, big endian
+            0xFF, 0xD8, 0x8E,
+            // 0x010203, little endian
+            0x03, 0x02, 0x01,
+            // -10098, little endian
+            0x8E, 0xD8, 0xFF
+        };
+
+        ASSERT_EQ(packer.size(), expected.size());
+        ASSERT_TRUE(std::equal(packer.data().cbegin(), packer.data().cend(), expected.cbegin()));
+
+        // Floating-point conversion preserves the exact bit pattern.
+        Packer float_packer{};
+        float_packer.append<float>(std::endian::big, std::bit_cast<float>(std::uint32_t{0x42292388}));
+
+        const std::vector<std::uint8_t> expected_float{0x42, 0x29, 0x23, 0x88};
+        ASSERT_TRUE(std::equal(float_packer.data().cbegin(), float_packer.data().cend(), expected_float.cbegin()));
     }
 }  // namespace kouta::tests::parsing

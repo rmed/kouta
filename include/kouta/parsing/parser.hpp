@@ -1,9 +1,12 @@
 #pragma once
 
+#include <bit>
 #include <concepts>
 #include <cstdint>
 #include <span>
 #include <string>
+
+#include "detail/endian.hpp"
 
 namespace kouta::parsing
 {
@@ -45,6 +48,50 @@ namespace kouta::parsing
         /// @brief Obtain the size of the internal data view in bytes.
         std::size_t size() const;
 
+        /// @brief Extract a value of type @p T from the view.
+        ///
+        /// @details
+        /// Extracts @p NBytes bytes starting at @p offset and converts them from the specified byte order into a
+        /// native value of type @p T. For integers, @p NBytes may be smaller than `sizeof(T)`, in which case the
+        /// value is zero-extended (unsigned) or sign-extended (signed). For floating-point values, @p NBytes must
+        /// equal `sizeof(T)`.
+        ///
+        /// The @p offset must be within bounds, considering @p NBytes. Otherwise, a @ref std::out_of_range
+        /// exception will be thrown.
+        ///
+        /// @tparam T           Type of value to extract.
+        /// @tparam NBytes      Number of bytes to extract. Defaults to `sizeof(T)`.
+        ///
+        /// @param[in] order    Byte order of the value to extract.
+        /// @param[in] offset   The offset from which to start extracting data.
+        ///
+        /// @returns Extracted value.
+        ///
+        /// @throws std::out_of_range when there are not enough bytes in the data view.
+        template<class T, std::size_t NBytes = sizeof(T)>
+            requires detail::SupportedScalar<T>
+        T extract(std::endian order, std::size_t offset) const
+        {
+            static_assert(NBytes >= 1 && NBytes <= sizeof(T), "invalid byte count");
+
+            if constexpr (std::floating_point<T>)
+            {
+                static_assert(NBytes == sizeof(T), "partial floating-point extraction is not supported");
+
+                // Bounds are determined by the wire width (NBytes), not sizeof(T).
+                // Floating-point conversion works on the full object representation.
+                check_bounds(offset, NBytes);
+                return detail::load_floating<T>(order, m_view.data() + offset);
+            }
+            else
+            {
+                // Bounds are determined by the wire width (NBytes), not sizeof(T).
+                // Integer conversion handles sub-width values and sign extension.
+                check_bounds(offset, NBytes);
+                return detail::load_integer<T>(order, m_view.data() + offset, NBytes);
+            }
+        }
+
         /// @brief Extract a single-byte integer from the view.
         ///
         /// @param[in] offset           The offset from which to start extracting data.
@@ -64,6 +111,8 @@ namespace kouta::parsing
         /// @ref std::out_of_range exception will be thrown.
         ///
         /// It is recommended to check the @ref size() before attempting to extract a value.
+        ///
+        /// @note Internally calls the @ref extract() templated method.
         ///
         /// @param[in] order            Endian order of the value to extract.
         /// @param[in] offset           The offset from which to start extracting data.
@@ -95,6 +144,8 @@ namespace kouta::parsing
         /// @ref std::out_of_range exception will be thrown.
         ///
         /// It is recommended to check the @ref size() before attempting to extract a value.
+        ///
+        /// @note Internally calls the @ref extract() templated method.
         ///
         /// @param[in] order            Endian order of the value to extract.
         /// @param[in] offset           The offset from which to start extracting data.
