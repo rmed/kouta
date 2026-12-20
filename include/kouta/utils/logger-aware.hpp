@@ -67,6 +67,6 @@ namespace kouta::utils
         void log_critical(std::string_view msg) const;
 
     private:
-        ILogger* m_logger;
+        ILogger* m_logger{nullptr};
     };
 }  // namespace kouta::utils

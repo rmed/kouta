@@ -1,7 +1,7 @@
 #pragma once
 
 #include <format>
-#include <functional>
+#include <memory>
 
 #include <soci/connection-pool.h>
 #include <soci/error.h>
@@ -10,6 +10,7 @@
 #include <kouta/utils/logger-aware.hpp>
 
 #include "client.hpp"
+#include "error/backend-error-handler.hpp"
 #include "result.hpp"
 
 namespace kouta::db
@@ -27,8 +28,8 @@ namespace kouta::db
         /// @brief Database connection pool type.
         using Pool = soci::connection_pool;
 
-        /// @brief Backend-specific error handler function signature.
-        using BackendErrorHandler = std::function<std::pair<ResultCode, int>(const soci::soci_error*)>;
+        /// @brief Backend-specific error handler pointer type.
+        using BackendErrorHandlerPtr = std::shared_ptr<error::BackendErrorHandler>;
 
         /// @brief Default constructor.
         AbstractAdapter();
@@ -51,17 +52,19 @@ namespace kouta::db
         /// @param[in] client           Pointer to the client. Set to `nullptr` to disable the adapter.
         void set_client(Client* client);
 
-        /// @brief Set the specialized backend error handler function.
+        /// @brief Set the specialized backend error handler.
         ///
         /// @details
-        /// This function should do the appropriate conversions in order to get the backend-specific error code from
-        /// SOCI.
+        /// The handler should perform the appropriate conversions in order to obtain the backend-specific error code
+        /// from SOCI. See @ref error::BackendErrorHandler for details.
         ///
-        /// Passing an empty function will cause the adapter to use the empty default handler @ref
-        /// default_backend_error_handler.
+        /// The handler is shared with the adapter and may be reused across adapters. Passing an empty pointer will
+        /// cause the adapter to use the default behavior, reporting unknown errors as @ref ResultCode::UnknownError
+        /// with detail `0`.
         ///
-        /// @param[in] handler              Handler to use.
-        void set_backend_error_handler(BackendErrorHandler&& handler);
+        /// @param[in] handler              Handler to use. Set to `nullptr` or an empty pointer to restore the default
+        ///                                 handler.
+        void set_backend_error_handler(BackendErrorHandlerPtr handler);
 
     protected:
         /// @brief Obtain a pointer to the client.
@@ -86,7 +89,7 @@ namespace kouta::db
         ///
         /// In addition, common errors will be transformed into their appropriate @ref ResultCode values, so that
         /// callers need only implement the logic related to the queries themselves. However, more specific cases will
-        /// need to be handled via a backend error handler function that should be registered via @ref
+        /// need to be handled via a backend error handler object that should be registered via @ref
         /// set_backend_error_handler.
         ///
         /// This method is re-entrant thanks to the session leasing mechanism implemented by the client, which will
@@ -156,10 +159,15 @@ namespace kouta::db
                     break;
                 case soci::soci_error::unknown:
                     // May be a backend-specific error
+                    if (m_backend_error_handler)
                     {
-                        std::pair<ResultCode, int> specialized{m_backend_error_handler(&e)};
+                        const std::pair<ResultCode, int> specialized{m_backend_error_handler->handle(&e)};
                         code = specialized.first;
                         error_detail = specialized.second;
+                    }
+                    else
+                    {
+                        code = ResultCode::UnknownError;
                     }
                     break;
                 default:
@@ -190,19 +198,10 @@ namespace kouta::db
         }
 
     private:
-        /// @brief Default function used to handle unknown errors when running queries.
-        ///
-        /// @note The unknown error may indicate a backend-specific error, but there is no guarantee.
-        ///
-        /// @param[in] e            Caught exception.
-        ///
-        /// @returns Pair containing UnknownError as result code.
-        std::pair<ResultCode, int> default_backend_error_handler(const soci::soci_error* /*e*/);
-
         /// @brief Pointer to the database client used.
         Client* m_client;
 
         /// @brief Backend-specific error handler.
-        BackendErrorHandler m_backend_error_handler;
+        BackendErrorHandlerPtr m_backend_error_handler;
     };
 }  // namespace kouta::db

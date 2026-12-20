@@ -2,61 +2,51 @@
 
 #include <utility>
 
-#include <soci/error.h>
-#include <soci/version.h>
-
-#include <kouta/db/result-code.hpp>
-
-#if SOCI_VERSION < 400101
-#error "kouta::db backend error handlers require SOCI >= 4.1.1"
-#endif
+#include <kouta/db/error/backend-error-handler.hpp>
 
 namespace kouta::db::error::sqlite
 {
-    namespace detail
-    {
-        /// @brief SQLite primary result code for constraint violations (`SQLITE_CONSTRAINT`).
-        inline constexpr int SQLITE_BACKEND_CONSTRAINT_ERROR{19};
-    }  // namespace detail
-
-    /// @brief Handle SQLite backend errors.
+    /// @brief Backend error handler for SOCI's SQLite3 backend.
     ///
     /// @details
-    /// This function extracts the SQLite-specific error code through SOCI's backend-agnostic error interface, so
-    /// that it can be used without linking against the SOCI SQLite backend.
+    /// This handler translates SQLite-specific errors into kouta::db @ref ResultCode values. SQLite constraint
+    /// violations (`SQLITE_CONSTRAINT`) are reported as @ref ResultCode::ConstraintViolation. Any other SQLite error
+    /// is reported as @ref ResultCode::DatabaseBackendError with the SQLite error code as detail. A `nullptr` error or
+    /// an error from another backend is reported as @ref ResultCode::UnknownError with detail `-1`.
     ///
-    /// The pair of values are intended to be used by an adapter when building a @ref Result object.
+    /// The handler is provided in the separate `kouta::db::sqlite` library (`kouta_db_sqlite`) for compatibility with
+    /// both SOCI 4.0.x and SOCI 4.1.x. Starting with SOCI 4.1.1, SOCI exposes the backend name and error code through
+    /// its backend-agnostic error interface. Older releases such as SOCI 4.0.3 do not provide this interface,
+    /// so the handler has to inspect `soci::sqlite3_soci_error` directly. In that case `kouta_db_sqlite` must be built
+    /// and linked against the SOCI SQLite backend. Applications do not need to include
+    /// `<soci/sqlite3/soci-sqlite3.h>` or link the SQLite backend directly; linking `kouta::db::sqlite` is enough.
     ///
-    /// @param[in] e            Caught exception.
+    /// Like all backend error handlers, this class derives from @ref kouta::utils::LoggerAware and can be configured
+    /// with `set_logger()` independently of the adapter.
     ///
-    /// @returns Pair of result code and SQLite-specific result code as returned by SOCI.
-    inline std::pair<ResultCode, int> handler(const soci::soci_error* e)
+    /// Register the handler on an adapter via @ref AbstractAdapter::set_backend_error_handler():
+    ///
+    /// @code{.cpp}
+    /// auto handler = std::make_shared<kouta::db::error::sqlite::SqliteErrorHandler>();
+    /// handler->set_logger(&logger);
+    /// adapter.set_backend_error_handler(handler);
+    /// @endcode
+    class SqliteErrorHandler : public BackendErrorHandler
     {
-        try
-        {
-            if (e == nullptr || e->get_backend_name() != "sqlite3")
-            {
-                return std::make_pair(ResultCode::UnknownError, -1);
-            }
+    public:
+        /// @brief Default constructor.
+        SqliteErrorHandler() = default;
 
-            // According to the source code of the SQLite backend in SOCI:
-            //
-            // Primary result is contained in the least significant 8 bits of the
-            // SQLite extended result.
-            int backend_error{e->get_backend_error_code() & 0xFF};
-
-            switch (backend_error)
-            {
-            case detail::SQLITE_BACKEND_CONSTRAINT_ERROR:
-                return std::make_pair(ResultCode::ConstraintViolation, 0);
-
-            default:
-                return std::make_pair(ResultCode::DatabaseBackendError, backend_error);
-            }
-        }
-        catch (...)
-        {
-            return std::make_pair(ResultCode::UnknownError, -1);
-        }
-    }
+        /// @brief Handle a SQLite backend error.
+        ///
+        /// @details
+        /// On SOCI 4.1.1 and newer, the error is inspected through SOCI's backend-agnostic error interface. On older
+        /// SOCI releases, the error is cast to `soci::sqlite3_soci_error` to retrieve the SQLite result code.
+        ///
+        /// @param[in] e            Caught exception. May be `nullptr`.
+        ///
+        /// @returns Pair containing the translated result code and SQLite error code as detail. Returns
+        ///          @ref ResultCode::UnknownError and `-1` if the error is not a SQLite error or cannot be inspected.
+        std::pair<ResultCode, int> handle(const soci::soci_error* e) const override;
+    };
 }  // namespace kouta::db::error::sqlite

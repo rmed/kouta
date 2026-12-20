@@ -13,9 +13,16 @@ All database types live in `kouta::db`, with query utilities in `kouta::db::quer
 
 ## Dependencies and CMake
 
-The library requires SOCI (`soci_core` / `SOCI::Core`) `>= 4.1.1`. It does not require the SQLite backend at compile time, even though this revision provides a SQLite convenience connection method. To use `connect_sqlite()` at runtime, the SQLite backend must be available; SOCI can load it dynamically when supported. Linking the backend is only necessary when the application uses backend-specific SOCI APIs directly.
+The library requires SOCI (`soci_core` / `SOCI::Core`) `>= 4.0.3`. The `kouta::db` target only depends on SOCI core and does not require the SQLite backend at compile time, even though this revision provides a SQLite convenience connection method. To use `connect_sqlite()` at runtime, the SQLite backend must be available; SOCI can load it dynamically when supported. Linking the backend directly is only necessary when the application uses backend-specific SOCI APIs directly.
 
-The `kouta::db` target is only created when CMake finds SOCI or when `KOUTA_IGNORE_SOCI_CMAKE` is enabled. Database classes also derive from `kouta::utils::LoggerAware`, so applications should link the utils target as well:
+The SQLite backend error handler is provided in a separate `kouta::db::sqlite` target (`kouta_db_sqlite`). This separation exists for compatibility with both SOCI 4.0.x and 4.1.x:
+
+- SOCI 4.1.1 introduced backend-agnostic error accessors on `soci::soci_error`. On these versions the handler only uses SOCI core and does not require the SQLite backend.
+- SOCI 4.0.x does not provide those accessors. On these versions the handler must inspect `soci::sqlite3_soci_error`, so `kouta_db_sqlite` is linked against the SOCI SQLite backend (`SOCI::SQLite3` or `soci_sqlite3`).
+
+Keeping the handler in a separate library means applications that do not use it do not inherit the SQLite backend runtime dependency on SOCI 4.0.x.
+
+The `kouta::db` and `kouta::db::sqlite` targets are only created when CMake finds SOCI or when `KOUTA_IGNORE_SOCI_CMAKE` is enabled. Database classes and backend error handlers also derive from `kouta::utils::LoggerAware`, so applications should link the utils target as well:
 
 ```cmake
 target_link_libraries(my_app
@@ -25,7 +32,18 @@ target_link_libraries(my_app
 )
 ```
 
-If the system does not provide SOCI's CMake helpers, the equivalent core library name is usually `soci_core`. A backend such as `SOCI::SQLite3` (or `soci_sqlite3`) is only needed when the application uses that backend's SOCI APIs directly.
+When using the SQLite error handler, also link `kouta::db::sqlite`:
+
+```cmake
+target_link_libraries(my_app
+    PRIVATE
+        kouta::db
+        kouta::db::sqlite
+        kouta::utils
+)
+```
+
+If the system does not provide SOCI's CMake helpers, the equivalent core library name is usually `soci_core`, and the SQLite backend is usually `soci_sqlite3`. A backend is only needed directly when the application uses that backend's SOCI APIs directly.
 
 ## Results and result codes
 
@@ -203,7 +221,7 @@ Implemented in `kouta/db/abstract-adapter.hpp` as `kouta::db::AbstractAdapter`.
 An adapter is the recommended place for table-specific SQL. It provides:
 
 - `set_client()` to attach a client,
-- `set_backend_error_handler()` for backend-specific error translation,
+- `set_backend_error_handler()` for backend-specific error translation using a handler object,
 - `session_run()` to lease a session, run a functor, and convert SOCI exceptions into `ResultCode`s,
 - logger integration through `LoggerAware`.
 
@@ -273,15 +291,25 @@ public:
 | `system_error` | `SystemError` |
 | `unknown` | Backend error handler, or `UnknownError` |
 
-For backend-specific errors, install a handler. The SQLite helper is provided in `kouta/db/error/sqlite.hpp`:
+For backend-specific errors, install a handler object derived from `kouta::db::error::BackendErrorHandler` (declared in `kouta/db/error/backend-error-handler.hpp`). The handler is stored as a `std::shared_ptr`, so it can be reused across adapters; passing `nullptr` restores the default behavior that reports unknown errors as `ResultCode::UnknownError` with detail `0`.
+
+`BackendErrorHandler` derives from `kouta::utils::LoggerAware`, so custom handlers can log directly from `handle()` using the protected `log_debug()`, `log_info()`, `log_warning()`, `log_error()`, and `log_critical()` methods. Configure the handler's logger with `set_logger()`; the logger pointer is not owned and must outlive the handler. Logger configuration is per handler and is not forwarded automatically from the adapter.
+
+The SQLite handler is provided in `kouta/db/error/sqlite.hpp`:
 
 ```cpp
+#include <memory>
+
 #include <kouta/db/error/sqlite.hpp>
 
-adapter.set_backend_error_handler(kouta::db::error::sqlite::handler);
+auto handler = std::make_shared<kouta::db::error::sqlite::SqliteErrorHandler>();
+handler->set_logger(&logger);
+adapter.set_backend_error_handler(handler);
 ```
 
-The helper uses SOCI's backend-agnostic error interface and does not require `<soci/sqlite3/soci-sqlite3.h>` or linking the SQLite backend. It translates SQLite constraint violations into `ResultCode::ConstraintViolation` and reports other SQLite errors as `ResultCode::DatabaseBackendError`.
+It translates SQLite constraint violations into `ResultCode::ConstraintViolation` and reports other SQLite errors as `ResultCode::DatabaseBackendError` with the SQLite error code as detail. Null pointers and errors from other backends are reported as `ResultCode::UnknownError` with detail `-1`.
+
+The handler is implemented in `kouta::db::sqlite` so it can support both SOCI 4.0.x and 4.1.x for compatibility. On SOCI 4.1.1 and newer it uses SOCI's backend-agnostic error interface and does not require `<soci/sqlite3/soci-sqlite3.h>` or linking the SQLite backend. On SOCI 4.0.x it uses `soci::sqlite3_soci_error`; the `kouta::db::sqlite` target links the SOCI SQLite backend for that case, so applications still only need to link `kouta::db::sqlite`.
 
 If the client has not been initialized, `session_run()` logs an error and returns `{ResultCode::ConnectionError}` without executing the functor.
 
@@ -289,6 +317,7 @@ If the client has not been initialized, `session_run()` logs an error and return
 
 ```cpp
 #include <iostream>
+#include <memory>
 #include <string>
 
 #include <soci/soci.h>
@@ -347,7 +376,9 @@ int main()
 
     UserAdapter adapter{};
     adapter.set_client(&client);
-    adapter.set_backend_error_handler(kouta::db::error::sqlite::handler);
+
+    auto handler = std::make_shared<kouta::db::error::sqlite::SqliteErrorHandler>();
+    adapter.set_backend_error_handler(handler);
 
     if (adapter.create_table().code != kouta::db::ResultCode::Ok)
     {
@@ -605,7 +636,7 @@ Migrations are normally a startup operation. Treat a manager as single-threaded 
 
 ## Logging
 
-`Client`, `AbstractAdapter`, and `MigrationManager` derive from `kouta::utils::LoggerAware`. Install an application logger with `set_logger()`:
+`Client`, `AbstractAdapter`, `MigrationManager`, and `error::BackendErrorHandler` derive from `kouta::utils::LoggerAware`. Install an application logger with `set_logger()`:
 
 ```cpp
 MyLogger logger{};
@@ -613,6 +644,10 @@ MyLogger logger{};
 client.set_logger(&logger);
 adapter.set_logger(&logger);
 manager.set_logger(&logger);
+
+auto handler = std::make_shared<kouta::db::error::sqlite::SqliteErrorHandler>();
+handler->set_logger(&logger);
+adapter.set_backend_error_handler(handler);
 ```
 
 The logger pointer is not owned; it must outlive the objects that use it. See @ref docs-utils "Utils library" for the `ILogger` interface.

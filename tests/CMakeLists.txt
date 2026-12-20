@@ -35,7 +35,7 @@ if(KOUTA_BUILD_TESTS)
         )
 
         if(SOCI_FOUND OR KOUTA_IGNORE_SOCI_CMAKE)
-            list(APPEND _test_libs "kouta_db")
+            list(APPEND _test_libs "kouta_db" "kouta_db_sqlite")
 
             list(APPEND _test_sources
                 "db/test-error-handler.cpp"
@@ -43,6 +43,19 @@ if(KOUTA_BUILD_TESTS)
                 "db/test-query-builder.cpp"
                 "db/test-sqlite.cpp"
             )
+
+            # The SQLite integration tests use the SOCI SQLite backend directly.
+            if(SOCI_FOUND)
+                if(TARGET SOCI::SQLite3)
+                    list(APPEND _extra_libs "SOCI::SQLite3")
+                elseif(TARGET SOCI::sqlite3)
+                    list(APPEND _extra_libs "SOCI::sqlite3")
+                else()
+                    list(APPEND _extra_libs "soci_sqlite3")
+                endif()
+            else()
+                list(APPEND _extra_libs "soci_sqlite3")
+            endif()
         endif()
 
         add_executable(kouta-tests

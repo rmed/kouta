@@ -1,4 +1,5 @@
 #include <format>
+#include <memory>
 
 #include <gtest/gtest.h>
 #include <gmock/gmock.h>
@@ -48,7 +49,7 @@ namespace kouta::tests::db
         {
             m_client.set_logger(&m_logger);
             m_adapter.set_logger(&m_logger);
-            m_adapter.set_backend_error_handler(error::sqlite::handler);
+            m_adapter.set_backend_error_handler(std::make_shared<error::sqlite::SqliteErrorHandler>());
         }
 
         Client& client()
@@ -188,7 +189,7 @@ namespace kouta::tests::db
 
         // Check error in invalid query
         //
-        // Will result in an UnknownError because SQLite-specific errors are not handled.
+        // Will result in a raw DatabaseBackendError because SQLite-specific errors are not handled.
         {
             Result<> result = tester.adapter().run_query(
                 [](soci::session& s) -> Result<>
@@ -198,8 +199,8 @@ namespace kouta::tests::db
                     return {ResultCode::Ok};
                 });
 
-            ASSERT_EQ(result.code, ResultCode::SystemError);
-            ASSERT_EQ(result.error_detail, 0);
+            ASSERT_EQ(result.code, ResultCode::DatabaseBackendError);
+            ASSERT_NE(result.error_detail, 0);
         }
     }
 
@@ -221,7 +222,8 @@ namespace kouta::tests::db
         }
         catch (const soci::soci_error& e)
         {
-            const std::pair<ResultCode, int> result{error::sqlite::handler(&e)};
+            error::sqlite::SqliteErrorHandler handler{};
+            const std::pair<ResultCode, int> result{handler.handle(&e)};
 
             ASSERT_EQ(result.first, ResultCode::ConstraintViolation);
             ASSERT_EQ(result.second, 0);

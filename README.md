@@ -18,7 +18,7 @@ Kouta requires the following third-party libraries:
 - [Asio](https://think-async.com/Asio) `1.38.2` for `kouta::async` (included in `third-party/` submodule).
 - [Boost.Config](https://www.boost.org/doc/libs/latest/libs/config/doc/html/index.html) `1.92.0` for `kouta::parsing` (included in `third-party/` submodule).
 - [Boost.Endian](https://www.boost.org/doc/libs/latest/libs/endian/doc/html/endian.html) `1.92.0` for `kouta::parsing` (included in `third-party/` submodule).
-- [SOCI](https://github.com/SOCI/soci) >= `4.1.1` for `kouta::db`. Note that, if the OS package does not provide a CMake helper for SOCI, but it does provide the library, CMake can be configured to attempt to link against SOCI library in the system's path via the `KOUTA_IGNORE_SOCI_CMAKE` CMake option.
+- [SOCI](https://github.com/SOCI/soci) >= `4.0.3` for `kouta::db`. The SQLite backend error handler is provided in the separate `kouta::db::sqlite` target for compatibility with both SOCI 4.0.x and 4.1.x. On SOCI 4.1.1 and newer it only uses the SOCI core error interface; on older releases such as 4.0.3 it links the SOCI SQLite backend. Note that, if the OS package does not provide a CMake helper for SOCI, but it does provide the library, CMake can be configured to attempt to link against SOCI library in the system's path via the `KOUTA_IGNORE_SOCI_CMAKE` CMake option.
 
 ```
 $ mkdir build && cd build

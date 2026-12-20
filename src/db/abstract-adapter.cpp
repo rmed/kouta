@@ -1,10 +1,12 @@
 #include "kouta/db/abstract-adapter.hpp"
 
+#include <utility>
+
 namespace kouta::db
 {
     AbstractAdapter::AbstractAdapter()
         : m_client{nullptr}
-        , m_backend_error_handler{std::bind_front(&AbstractAdapter::default_backend_error_handler, this)}
+        , m_backend_error_handler{}
     {
     }
 
@@ -13,17 +15,9 @@ namespace kouta::db
         m_client = client;
     }
 
-    void AbstractAdapter::set_backend_error_handler(BackendErrorHandler&& handler)
+    void AbstractAdapter::set_backend_error_handler(BackendErrorHandlerPtr handler)
     {
-        if (handler)
-        {
-            m_backend_error_handler = handler;
-        }
-        else
-        {
-            // Use default function
-            m_backend_error_handler = std::bind_front(&AbstractAdapter::default_backend_error_handler, this);
-        }
+        m_backend_error_handler = std::move(handler);
     }
 
     Client* AbstractAdapter::client()
@@ -39,11 +33,5 @@ namespace kouta::db
         }
 
         return m_client->pool();
-    }
-
-    std::pair<ResultCode, int> AbstractAdapter::default_backend_error_handler(const soci::soci_error* /*e*/)
-    {
-        // Defaults to unknown error
-        return std::make_pair(ResultCode::UnknownError, 0);
     }
 }  // namespace kouta::db

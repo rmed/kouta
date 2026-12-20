@@ -49,9 +49,10 @@ Available targets:
 | `kouta::callback` | Only using the callback wrappers (header-only). |
 | `kouta::parsing` | Using `Parser`/`Packer`. |
 | `kouta::utils` | Using `EnumSet` or the logger interfaces directly. |
-| `kouta::db` | Using the database library. SOCI `>= 4.1.1` must be available, and the target is only defined when SOCI is found or `KOUTA_IGNORE_SOCI_CMAKE` is enabled. |
+| `kouta::db` | Using the database library. SOCI `>= 4.0.3` must be available, and the target is only defined when SOCI is found or `KOUTA_IGNORE_SOCI_CMAKE` is enabled. |
+| `kouta::db::sqlite` | Using the SQLite backend error handler (`SqliteErrorHandler`). This target is defined together with `kouta::db`. |
 
-For the database library, also link `kouta::utils` because the database classes derive from `kouta::utils::LoggerAware`:
+For the database library, also link `kouta::utils` because the database classes and backend error handlers derive from `kouta::utils::LoggerAware`:
 
 ```cmake
 target_link_libraries(my_app
@@ -61,7 +62,20 @@ target_link_libraries(my_app
 )
 ```
 
-Link a SOCI backend (for example `SOCI::SQLite3`) only when the application uses backend-specific SOCI APIs directly. The backend error handlers use SOCI's core error interface, and `Client::connect_sqlite()` can load the backend at runtime when SOCI provides dynamic backend loading.
+If the application uses the SQLite error handler, link `kouta::db::sqlite` as well:
+
+```cmake
+target_link_libraries(my_app
+    PRIVATE
+        kouta::db
+        kouta::db::sqlite
+        kouta::utils
+)
+```
+
+The separate target exists for compatibility with SOCI 4.0.x and 4.1.x. On SOCI 4.1.1 and newer the handler uses SOCI's backend-agnostic error interface and only needs SOCI core. On SOCI 4.0.x it uses `soci::sqlite3_soci_error`, so `kouta::db::sqlite` links the SOCI SQLite backend internally; applications that do not link this target avoid that runtime dependency.
+
+Link a SOCI backend (for example `SOCI::SQLite3`) directly only when the application uses backend-specific SOCI APIs directly. `Client::connect_sqlite()` can load the backend at runtime when SOCI provides dynamic backend loading.
 
 ## Minimal application
 
@@ -209,7 +223,7 @@ Both calls are queued on the same single-threaded event loop. The printer is que
 
 - For binary formats, link `kouta::parsing` and see @ref docs-parsing "Parsing library".
 - For callbacks that defer execution across components, see @ref docs-callback "Callback library".
-- For database access, link `kouta::db` and `kouta::utils`, then see @ref docs-db "Database library".
+- For database access, link `kouta::db` and `kouta::utils` (plus `kouta::db::sqlite` when using the SQLite error handler), then see @ref docs-db "Database library".
 - For logger integration and bit sets, see @ref docs-utils "Utils library".
 
 ## Next steps

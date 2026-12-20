@@ -19,6 +19,7 @@ The framework is organized around small, composable building blocks:
 | Asynchronous | `kouta::async` | `kouta::async` | Shared | `<kouta/async/...>` |
 | Callback | `kouta::callback` | `kouta::callback` | Header-only | `<kouta/callback/...>` |
 | Database | `kouta::db` | `kouta::db` | Shared | `<kouta/db/...>` |
+| Database SQLite errors | `kouta::db::error::sqlite` | `kouta::db::sqlite` | Shared | `<kouta/db/error/...>` |
 | Parsing | `kouta::parsing` | `kouta::parsing` | Shared | `<kouta/parsing/...>` |
 | Utilities | `kouta::utils` | `kouta::utils` | Shared | `<kouta/utils/...>` |
 
@@ -26,8 +27,9 @@ Notes:
 
 - `kouta::async` publicly links `kouta::callback`, so applications do not need to link the callback target separately when using async.
 - The callback library is header-only, but it has its own interface target so that include paths are propagated consistently.
-- Database classes derive from `kouta::utils::LoggerAware`. Applications using `kouta::db` should link `kouta::utils` as well.
+- Database classes and backend error handlers derive from `kouta::utils::LoggerAware`. Applications using `kouta::db` should link `kouta::utils` as well.
 - The `kouta::db` target is only defined when SOCI is found or the `KOUTA_IGNORE_SOCI_CMAKE` option is enabled.
+- `kouta::db` only depends on SOCI core. The SQLite backend error handler is provided in the separate `kouta::db::sqlite` target for compatibility with SOCI 4.0.x and 4.1.x, so applications that do not use it do not inherit any SQLite backend dependency.
 
 ## Requirements
 
@@ -37,7 +39,7 @@ Notes:
 | [Asio](https://think-async.com/Asio) | `1.38.2` | `kouta::async` | Included in the `third-party/` submodule. |
 | [Boost.Config](https://www.boost.org/doc/libs/latest/libs/config/doc/html/index.html) | `1.92.0` | `kouta::parsing` | Included in the `third-party/` submodule. |
 | [Boost.Endian](https://www.boost.org/doc/libs/latest/libs/endian/doc/html/endian.html) | `1.92.0` | `kouta::parsing` | Included in the `third-party/` submodule. |
-| [SOCI](https://github.com/SOCI/soci) | `>= 4.1.1` | `kouta::db` | Must be provided by the system or the application. The SQLite backend is used by the examples. |
+| [SOCI](https://github.com/SOCI/soci) | `>= 4.0.3` | `kouta::db` | Must be provided by the system or the application. The SQLite backend is used by the examples and, on SOCI < 4.1.1, by the compatibility implementation of the SQLite error handler. |
 
 Make sure the submodules are initialized before building:
 
@@ -97,7 +99,20 @@ target_link_libraries(my_app
 )
 ```
 
-Link the SQLite backend (for example `SOCI::SQLite3`, or `soci_sqlite3` when only the plain SOCI libraries are available) only if the application uses backend-specific SOCI APIs directly. The backend error handlers use SOCI's core error interface, and `Client::connect_sqlite()` can load the backend at runtime when SOCI provides dynamic backend loading.
+When the application uses the SQLite backend error handler (`kouta::db::error::sqlite::SqliteErrorHandler`), also link `kouta::db::sqlite`:
+
+```cmake
+target_link_libraries(my_app
+    PRIVATE
+        kouta::db
+        kouta::db::sqlite
+        kouta::utils
+)
+```
+
+The separate `kouta::db::sqlite` target exists for compatibility with SOCI 4.0.x and 4.1.x. SOCI 4.1.1 introduced backend-agnostic error accessors; older releases such as 4.0.3 require inspecting `soci::sqlite3_soci_error`, so on those versions `kouta::db::sqlite` links the SOCI SQLite backend (`SOCI::SQLite3` or `soci_sqlite3`) internally. Applications not linking that target do not need the SOCI SQLite backend at runtime on 4.0.x.
+
+Link the SQLite backend directly (for example `SOCI::SQLite3`, or `soci_sqlite3` when only the plain SOCI libraries are available) only if the application uses backend-specific SOCI APIs directly. `Client::connect_sqlite()` can load the backend at runtime when SOCI provides dynamic backend loading.
 
 ## Documentation
 

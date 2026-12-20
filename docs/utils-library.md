@@ -192,4 +192,4 @@ int main()
 }
 ```
 
-Because `LoggerAware` exposes its constructor as protected, it is intended to be used as a base class. Library classes such as `kouta::db::Client`, `kouta::db::AbstractAdapter`, and `kouta::db::migration::MigrationManager` already derive from it, so applications only need to provide and install an `ILogger` implementation.
+Because `LoggerAware` exposes its constructor as protected, it is intended to be used as a base class. Library classes such as `kouta::db::Client`, `kouta::db::AbstractAdapter`, `kouta::db::migration::MigrationManager`, and `kouta::db::error::BackendErrorHandler` already derive from it, so applications only need to provide and install an `ILogger` implementation.
