@@ -1,4 +1,4 @@
 var component_8hpp =
 [
-    [ "kouta::base::Component", "classkouta_1_1base_1_1Component.html", "classkouta_1_1base_1_1Component" ]
+    [ "kouta::async::Component", "classkouta_1_1async_1_1Component.html", "classkouta_1_1async_1_1Component" ]
 ];

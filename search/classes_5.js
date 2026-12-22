@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['loggeraware_0',['LoggerAware',['../classkouta_1_1utils_1_1LoggerAware.html',1,'kouta::utils']]]
+  ['ilogger_0',['ILogger',['../classkouta_1_1utils_1_1ILogger.html',1,'kouta::utils']]]
 ];

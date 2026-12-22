@@ -1,6 +1,28 @@
 var searchData=
 [
-  ['utils_20package_0',['Utils package',['../docs-utils.html',1,'']]],
-  ['utils_2dpackage_2emd_1',['utils-package.md',['../utils-package_8md.html',1,'']]],
-  ['utils_2ehpp_2',['utils.hpp',['../utils_8hpp.html',1,'']]]
+  ['package_0',['Relationship to the old &lt;span class=&quot;tt&quot;&gt;kouta::io&lt;/span&gt; package',['../docs-parsing.html#autotoc_md61',1,'']]],
+  ['packer_1',['Packer',['../classkouta_1_1parsing_1_1Packer.html',1,'kouta::parsing::Packer'],['../classkouta_1_1parsing_1_1Packer.html#ae54f4a9b8b735099511927f5587fa439',1,'kouta::parsing::Packer::Packer()=default'],['../classkouta_1_1parsing_1_1Packer.html#a3d2bb8cd3c212a4e50edbdae77a90c47',1,'kouta::parsing::Packer::Packer(std::size_t count)'],['../classkouta_1_1parsing_1_1Packer.html#ac83b24c1ecaed4f76066da619100b14b',1,'kouta::parsing::Packer::Packer(const Packer &amp;)=default'],['../classkouta_1_1parsing_1_1Packer.html#ab270f1012d2ab05dfd7ff9fd6749a49d',1,'kouta::parsing::Packer::Packer(Packer &amp;&amp;)=default'],['../docs-parsing.html#autotoc_md57',1,'Packer']]],
+  ['packer_2ehpp_2',['packer.hpp',['../packer_8hpp.html',1,'']]],
+  ['page_3',['Page',['../classkouta_1_1db_1_1Page.html',1,'kouta::db::Page&lt; TData &gt;'],['../classkouta_1_1db_1_1Page.html#af620dc63bdd56e94fd8f8b885600f5d4',1,'kouta::db::Page::Page()=default'],['../classkouta_1_1db_1_1Page.html#ace8fea1587c6c491b4d25c4e50247cc1',1,'kouta::db::Page::Page(std::size_t page, std::size_t pages, std::size_t total_items, ContainerType &amp;&amp;items)'],['../classkouta_1_1db_1_1Page.html#aae563050b7e9f408bac7eba0412dd049',1,'kouta::db::Page::Page(const Page &amp;)=default'],['../classkouta_1_1db_1_1Page.html#aa2c4a3a293b1a37e51641a9c3c825c19',1,'kouta::db::Page::Page(Page &amp;&amp;)=default'],['../docs-db.html#autotoc_md50',1,'Page']]],
+  ['page_4',['page',['../classkouta_1_1db_1_1Page.html#a5e14d49a117f2643bb9eb5ca42491d2f',1,'kouta::db::Page']]],
+  ['page_2ehpp_5',['page.hpp',['../page_8hpp.html',1,'']]],
+  ['pages_6',['pages',['../classkouta_1_1db_1_1Page.html#aaf29af483ab665c5cc832408122ab61a',1,'kouta::db::Page']]],
+  ['paginate_7',['paginate',['../classkouta_1_1db_1_1query_1_1QueryBuilder.html#ae3e43b0b228f8a47a04f27d6252c8268',1,'kouta::db::query::QueryBuilder']]],
+  ['pagination_8',['Joins, ordering, and pagination',['../docs-db.html#autotoc_md48',1,'']]],
+  ['parse_5fvalue_5ftype_9',['parse_value_type',['../classkouta_1_1db_1_1query_1_1ConditionGroup.html#a0bdff37d0fb9d2ad35bd526c114eec4f',1,'kouta::db::query::ConditionGroup']]],
+  ['parser_10',['Parser',['../classkouta_1_1parsing_1_1Parser.html',1,'kouta::parsing::Parser'],['../classkouta_1_1parsing_1_1Parser.html#ae839ec428730e6346ed81e05327cb4a8',1,'kouta::parsing::Parser::Parser()=delete'],['../classkouta_1_1parsing_1_1Parser.html#a948b3a194f16dafaf9a574780f95364a',1,'kouta::parsing::Parser::Parser(const View &amp;view)'],['../classkouta_1_1parsing_1_1Parser.html#aba897fe83437624de2518721ee7e6d08',1,'kouta::parsing::Parser::Parser(const Parser &amp;)=default'],['../classkouta_1_1parsing_1_1Parser.html#a89b526ad08bd7cf3d80a0a8b1893d7ba',1,'kouta::parsing::Parser::Parser(Parser &amp;&amp;)=default'],['../docs-parsing.html#autotoc_md54',1,'Parser']]],
+  ['parser_2ehpp_11',['parser.hpp',['../parser_8hpp.html',1,'']]],
+  ['parsing_20library_12',['Parsing library',['../docs-parsing.html',1,'']]],
+  ['parsing_2dlibrary_2emd_13',['parsing-library.md',['../parsing-library_8md.html',1,'']]],
+  ['permissionerror_14',['PermissionError',['../namespacekouta_1_1db.html#a3ec08daec6052f031f7dbe5811970d62aa54cbd08f6b0a830a1ff19d562588b1f',1,'kouta::db']]],
+  ['placeholders_15',['Values and placeholders',['../docs-db.html#autotoc_md49',1,'']]],
+  ['pool_16',['Pool',['../classkouta_1_1db_1_1AbstractAdapter.html#a95426435f20274d7ce65404efbdd468d',1,'kouta::db::AbstractAdapter::Pool'],['../classkouta_1_1db_1_1Client.html#ae7cd4b0f055bd582950b3c31baecfe23',1,'kouta::db::Client::Pool'],['../classkouta_1_1db_1_1migration_1_1MigrationManager.html#aea3bcd7bcf9c8239af54dd4d428e6750',1,'kouta::db::migration::MigrationManager::Pool']]],
+  ['pool_17',['pool',['../classkouta_1_1db_1_1AbstractAdapter.html#a2a90c1416ff58ef10c040fea9dfbd1e0',1,'kouta::db::AbstractAdapter::pool()'],['../classkouta_1_1db_1_1Client.html#a656b24d11b9181a21091615dfd903852',1,'kouta::db::Client::pool()']]],
+  ['post_18',['post',['../classkouta_1_1async_1_1Branch.html#af480313247aba7e1fbd16499bef43d5e',1,'kouta::async::Branch::post()'],['../classkouta_1_1async_1_1Component.html#ad3e4369a5d27bf0f31d29382c6aa60b7',1,'kouta::async::Component::post(void(TClass::*method)(TMethodArgs...), TArgs... args)'],['../classkouta_1_1async_1_1Component.html#a7f6a522b696d37175cd1b5f4e6cc22b5',1,'kouta::async::Component::post(const std::function&lt; void(TFuncArgs...)&gt; &amp;callable, TArgs... args)'],['../classkouta_1_1async_1_1Component.html#adaa5dadb051a7ec78414186f261b32a8',1,'kouta::async::Component::post(std::function&lt; void(TFuncArgs...)&gt; &amp;&amp;callable, TArgs... args)'],['../classkouta_1_1async_1_1Component.html#af792bde6767e9a34fc78a87f1bae88b2',1,'kouta::async::Component::post(Context::PostableHandler &amp;&amp;handler)'],['../classkouta_1_1async_1_1Context.html#ac726cd190a7e57b4f4247b238f31ff30',1,'kouta::async::Context::post(const PostableHandler &amp;handler)'],['../classkouta_1_1async_1_1Context.html#a5547094686559827538032295a1c8613',1,'kouta::async::Context::post(PostableHandler &amp;&amp;handler)']]],
+  ['postablehandler_19',['PostableHandler',['../classkouta_1_1async_1_1Context.html#a23c35ef938cd956120a0efe545d40fae',1,'kouta::async::Context']]],
+  ['postgres_20',['Postgres',['../namespacekouta_1_1db_1_1client__detail.html#a133ecd210018aa65cd889f21c73030d4a1d8b204c6a71e7100f0a1927ae66e9f0',1,'kouta::db::client_detail']]],
+  ['posting_20from_20another_20event_20loop_21',['Posting from another event loop',['../docs-async.html#autotoc_md21',1,'']]],
+  ['posting_20work_22',['Posting work',['../docs-async.html#autotoc_md19',1,'']]],
+  ['prev_5fpage_23',['prev_page',['../classkouta_1_1db_1_1Page.html#a6e6df7d58e4930125d6af06815d4bce2',1,'kouta::db::Page']]],
+  ['project_20layout_24',['Project layout',['../docs-getting-started.html#autotoc_md8',1,'']]]
 ];

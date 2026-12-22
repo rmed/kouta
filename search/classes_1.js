@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['callbacklist_0',['CallbackList',['../classkouta_1_1base_1_1callback_1_1CallbackList.html',1,'kouta::base::callback']]],
-  ['component_1',['Component',['../classkouta_1_1base_1_1Component.html',1,'kouta::base']]]
+  ['backenderrorhandler_0',['BackendErrorHandler',['../classkouta_1_1db_1_1error_1_1BackendErrorHandler.html',1,'kouta::db::error']]],
+  ['branch_1',['Branch',['../classkouta_1_1async_1_1Branch.html',1,'kouta::async']]]
 ];

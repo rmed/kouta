@@ -1,0 +1,20 @@
+<map id="include/kouta/db/error/sqlite.hpp" name="include/kouta/db/error/sqlite.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="15,5,178,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,199,65,227"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="83,53,63,99,50,143,42,184,36,183,45,142,58,97,84,48"/>
+<area shape="rect" id="Node000003" href="$backend-error-handler_8hpp.html" title=" " alt="" coords="72,98,243,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="111,48,137,85,132,86,111,53"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="127,145,67,191,63,188,130,141"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="88,199,182,227"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="153,141,144,185,139,183,151,145"/>
+<area shape="rect" id="Node000005" href="$result-code_8hpp.html" title=" " alt="" coords="205,199,388,227"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="191,141,266,190,261,191,191,146"/>
+<area shape="rect" id="Node000007" href="$logger-aware_8hpp.html" title=" " alt="" coords="412,191,546,235"/>
+<area shape="poly" id="edge7_Node000003_Node000007" title=" " alt="" coords="235,141,399,187,395,190,235,146"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="264,283,329,311"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="298,225,299,269,294,267,295,230"/>
+<area shape="rect" id="Node000008" href="$ilogger_8hpp.html" title=" " alt="" coords="432,283,526,311"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="481,234,481,269,477,266,477,238"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="431,359,527,387"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="481,310,481,345,477,342,477,313"/>
+</map>

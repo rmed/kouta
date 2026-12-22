@@ -1,9 +1,26 @@
 var searchData=
 [
-  ['package_0',['package',['../docs-base.html',1,'Base package'],['../docs-io.html',1,'I/O package'],['../docs-utils.html',1,'Utils package']]],
-  ['packer_1',['packer',['../docs-io.html#autotoc_md9',1,'Packer'],['../classkouta_1_1io_1_1Packer.html#aa3ad21f61fca33a7c243c5bb2cb8e23c',1,'kouta::io::Packer::Packer()=default'],['../classkouta_1_1io_1_1Packer.html#ab977a586617217532d1ff93088309151',1,'kouta::io::Packer::Packer(std::size_t count)'],['../classkouta_1_1io_1_1Packer.html#a765b6d4f02a96d4d149e53b12ac0f73b',1,'kouta::io::Packer::Packer(const Packer &amp;)=default'],['../classkouta_1_1io_1_1Packer.html#a66f89a59682d5886adc296bb6c3cc391',1,'kouta::io::Packer::Packer(Packer &amp;&amp;)=default'],['../classkouta_1_1io_1_1Packer.html',1,'kouta::io::Packer']]],
-  ['packer_2ehpp_2',['packer.hpp',['../packer_8hpp.html',1,'']]],
-  ['parser_3',['parser',['../classkouta_1_1io_1_1Parser.html#a56b9057c1a9786af7aeec8c5f2c64e2a',1,'kouta::io::Parser::Parser()'],['../docs-io.html#autotoc_md8',1,'Parser'],['../classkouta_1_1io_1_1Parser.html#a0d570225d15d6314969fdd5edb22c95c',1,'kouta::io::Parser::Parser(Parser &amp;&amp;)=default'],['../classkouta_1_1io_1_1Parser.html#a9532d2d5bdfdd119c5d7a7be816d8e66',1,'kouta::io::Parser::Parser(const View &amp;view)'],['../classkouta_1_1io_1_1Parser.html#a636ebb8a419eefbbd312a2070e062f7f',1,'kouta::io::Parser::Parser()=delete'],['../classkouta_1_1io_1_1Parser.html',1,'kouta::io::Parser']]],
-  ['parser_2ehpp_4',['parser.hpp',['../parser_8hpp.html',1,'']]],
-  ['post_5',['post',['../classkouta_1_1base_1_1Branch.html#a667c936caeb974fc3dfdd4b5ed295b96',1,'kouta::base::Branch::post()'],['../classkouta_1_1base_1_1Component.html#aef017236c14b620cf8f671a812f7b07b',1,'kouta::base::Component::post(void(TClass::*method)(TMethodArgs...), TArgs... args)'],['../classkouta_1_1base_1_1Component.html#a88db2c8836935e2eecd7c65243647e8a',1,'kouta::base::Component::post(const std::function&lt; void(TFuncArgs...)&gt; &amp;functor, TArgs... args)'],['../classkouta_1_1base_1_1Component.html#a0a655ec3f7b7a5ed141db918c53f1d08',1,'kouta::base::Component::post(TFunctor &amp;&amp;functor)']]]
+  ['layout_0',['Project layout',['../docs-getting-started.html#autotoc_md8',1,'']]],
+  ['lease_5fsession_1',['lease_session',['../classkouta_1_1db_1_1Client.html#a4d15dc0910d8c6e4ba36f6ed00ae9f61',1,'kouta::db::Client']]],
+  ['leasemap_2',['LeaseMap',['../classkouta_1_1db_1_1Client.html#a06a8aeacdbfb83ebace0abe400f06024',1,'kouta::db::Client']]],
+  ['leases_3',['Session leases',['../docs-db.html#autotoc_md40',1,'']]],
+  ['libraries_4',['Libraries',['../index.html#autotoc_md1',1,'']]],
+  ['libraries_5',['Integrating other libraries',['../docs-getting-started.html#autotoc_md13',1,'']]],
+  ['library_6',['library',['../docs-async.html',1,'Async library'],['../docs-callback.html',1,'Callback library'],['../docs-db.html',1,'Database library'],['../docs-parsing.html',1,'Parsing library'],['../docs-utils.html',1,'Utils library']]],
+  ['lifetime_7',['Lifetime',['../docs-callback.html#autotoc_md32',1,'']]],
+  ['lifetime_8',['Ownership and lifetime',['../docs-async.html#autotoc_md20',1,'']]],
+  ['lifetime_20rules_9',['Threading and lifetime rules',['../docs-async.html#autotoc_md26',1,'']]],
+  ['limit_10',['limit',['../classkouta_1_1db_1_1query_1_1QueryBuilder.html#a1c996538537236668491c68aae151472',1,'kouta::db::query::QueryBuilder']]],
+  ['load_5ffloating_11',['load_floating',['../namespacekouta_1_1parsing_1_1detail.html#a2e41bae797be176cd69c3a0fddceb9f8',1,'kouta::parsing::detail']]],
+  ['load_5finteger_12',['load_integer',['../namespacekouta_1_1parsing_1_1detail.html#a2c27daa3b2f79d26bd6327cbbbd51cfd',1,'kouta::parsing::detail']]],
+  ['log_5fcritical_13',['log_critical',['../classkouta_1_1utils_1_1LoggerAware.html#a9f9c26bf01d4bcbbf5d0fb267566a518',1,'kouta::utils::LoggerAware']]],
+  ['log_5fdebug_14',['log_debug',['../classkouta_1_1utils_1_1LoggerAware.html#a83973fc93ddabdee7869fc1128887402',1,'kouta::utils::LoggerAware']]],
+  ['log_5ferror_15',['log_error',['../classkouta_1_1utils_1_1LoggerAware.html#aff552f613121aff52bfbe8b2b209523d',1,'kouta::utils::LoggerAware']]],
+  ['log_5finfo_16',['log_info',['../classkouta_1_1utils_1_1LoggerAware.html#a9292aad54f876bcb378ff5331390da16',1,'kouta::utils::LoggerAware']]],
+  ['log_5fwarning_17',['log_warning',['../classkouta_1_1utils_1_1LoggerAware.html#a43530c3811531a4761a5c68b3f4c2fc0',1,'kouta::utils::LoggerAware']]],
+  ['logger_20integration_18',['Logger integration',['../docs-utils.html#autotoc_md64',1,'']]],
+  ['logger_2daware_2ehpp_19',['logger-aware.hpp',['../logger-aware_8hpp.html',1,'']]],
+  ['loggeraware_20',['LoggerAware',['../classkouta_1_1utils_1_1LoggerAware.html',1,'kouta::utils::LoggerAware'],['../classkouta_1_1utils_1_1LoggerAware.html#a90e7db46974f4efc7a7416fb9b8d185e',1,'kouta::utils::LoggerAware::LoggerAware(const LoggerAware &amp;)=default'],['../classkouta_1_1utils_1_1LoggerAware.html#ac42b1c06ee73f53d420748180f34aef5',1,'kouta::utils::LoggerAware::LoggerAware(LoggerAware &amp;&amp;)=default'],['../classkouta_1_1utils_1_1LoggerAware.html#abaa49cc81f052c8da115cac7421e237f',1,'kouta::utils::LoggerAware::LoggerAware()=default'],['../docs-utils.html#autotoc_md66',1,'LoggerAware']]],
+  ['logging_21',['Logging',['../docs-db.html#autotoc_md52',1,'']]],
+  ['loop_22',['Posting from another event loop',['../docs-async.html#autotoc_md21',1,'']]]
 ];

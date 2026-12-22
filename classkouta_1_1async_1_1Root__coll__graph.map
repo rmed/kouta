@@ -1,0 +1,13 @@
+<map id="kouta::async::Root" name="kouta::async::Root">
+<area shape="rect" id="Node000001" title="Root component." alt="" coords="235,215,376,243"/>
+<area shape="rect" id="Node000002" href="$classkouta_1_1async_1_1Component.html" title="Base class for asynchronous components." alt="" coords="13,106,199,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="158,137,199,155,249,185,291,215,285,214,246,189,197,160,158,142"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="215,111,226,120,218,128,201,131,199,126,215,123,220,120,214,116"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,207,172,251"/>
+<area shape="poly" id="edge4_Node000003_Node000002" title=" " alt="" coords="77,143,70,159,68,170,69,182,77,207,72,206,63,183,62,170,65,157,75,147"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="106,190,109,182,110,157,108,136,110,132,115,157,114,183,110,194"/>
+<area shape="rect" id="Node000004" href="$classkouta_1_1async_1_1Context.html" title="Wrapper for the I/O context." alt="" coords="317,106,479,134"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="379,145,319,217,316,212,374,147"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="309,5,486,33"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="399,47,400,107,395,104,396,51"/>
+</map>

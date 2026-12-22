@@ -1,7 +1,13 @@
-<map id="include/kouta/base/component.hpp" name="include/kouta/base/component.hpp">
-<area shape="rect" id="Node000001" title=" " alt="" coords="30,5,174,45"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,93,68,119"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,47,57,84,53,81,84,44"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="93,93,245,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="120,44,152,81,148,84,116,47"/>
+<map id="include/kouta/async/component.hpp" name="include/kouta/async/component.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="26,5,176,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,47,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="80,53,51,88,46,84,82,48"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="71,98,130,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="102,48,103,83,98,82,100,53"/>
+<area shape="rect" id="Node000004" href="$context_8hpp.html" title=" " alt="" coords="154,98,252,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="128,48,177,87,172,89,127,53"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="107,174,193,201"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="196,125,170,163,167,159,191,127"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="217,174,294,201"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="214,124,240,162,235,160,211,129"/>
 </map>

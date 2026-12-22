@@ -1,14 +1,20 @@
-<map id="include/kouta/base/branch.hpp" name="include/kouta/base/branch.hpp">
-<area shape="rect" id="Node000001" title=" " alt="" coords="35,5,179,45"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,93,69,119"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,47,59,84,55,81,88,44"/>
-<area shape="rect" id="Node000003" href="$component_8hpp.html" title=" " alt="" coords="63,167,262,192"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="114,45,136,118,152,153,147,155,131,120,109,46"/>
-<area shape="rect" id="Node000006" href="$root_8hpp.html" title=" " alt="" coords="145,93,295,119"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="136,43,193,83,190,87,133,48"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="66,240,129,265"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="154,194,119,232,115,228,150,191"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="153,240,305,265"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="176,191,211,228,207,232,172,194"/>
-<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="213,121,183,158,179,154,208,117"/>
+<map id="include/kouta/async/branch.hpp" name="include/kouta/async/branch.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="31,5,182,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,69,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="87,53,60,87,56,84,89,48"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="89,249,148,277"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="110,49,120,234,114,234,105,52"/>
+<area shape="rect" id="Node000004" href="$root_8hpp.html" title=" " alt="" coords="155,98,231,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="129,48,171,86,166,88,129,53"/>
+<area shape="rect" id="Node000005" href="$component_8hpp.html" title=" " alt="" coords="144,174,266,201"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="196,124,203,159,198,158,194,129"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="192,200,147,241,143,237,187,204"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="178,249,219,277"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="205,200,203,235,199,232,202,204"/>
+<area shape="rect" id="Node000007" href="$context_8hpp.html" title=" " alt="" coords="242,249,341,277"/>
+<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="221,199,268,239,262,239,220,204"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="195,325,282,353"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="284,276,258,315,255,310,280,279"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="306,325,382,353"/>
+<area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="302,275,328,313,323,312,300,280"/>
 </map>

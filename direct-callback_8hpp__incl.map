@@ -1,7 +1,10 @@
-<map id="include/kouta/base/callback/direct&#45;callback.hpp" name="include/kouta/base/callback/direct&#45;callback.hpp">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,213,45"/>
-<area shape="rect" id="Node000002" href="$base-callback_8hpp.html" title=" " alt="" coords="34,93,185,133"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="112,46,112,79,107,79,107,46"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="66,181,153,207"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="112,134,112,167,107,167,107,134"/>
+<map id="include/kouta/callback/direct&#45;callback.hpp" name="include/kouta/callback/direct&#45;callback.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,172,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="11,174,70,201"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="78,48,59,99,46,159,41,158,54,97,76,53"/>
+<area shape="rect" id="Node000003" href="$abstract-callback_8hpp.html" title=" " alt="" coords="68,98,229,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="105,48,133,85,127,86,104,53"/>
+<area shape="poly" id="edge4_Node000003_Node000002" title=" " alt="" coords="132,126,74,167,71,163,127,127"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="105,174,192,201"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="150,124,151,159,146,157,147,128"/>
 </map>

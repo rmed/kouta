@@ -1,11 +1,18 @@
 var searchData=
 [
-  ['log_5fcritical_0',['log_critical',['../classkouta_1_1utils_1_1LoggerAware.html#aac7ffcc7d7c4ef6c9284e24790733e0a',1,'kouta::utils::LoggerAware']]],
-  ['log_5fdebug_1',['log_debug',['../classkouta_1_1utils_1_1LoggerAware.html#ab9acb11a2ed8ad8eeef6ab8e1248a234',1,'kouta::utils::LoggerAware']]],
-  ['log_5ferror_2',['log_error',['../classkouta_1_1utils_1_1LoggerAware.html#a86cdfc96f047c6faa5761fe18ae1efa2',1,'kouta::utils::LoggerAware']]],
-  ['log_5finfo_3',['log_info',['../classkouta_1_1utils_1_1LoggerAware.html#a25e1a5505fe99c53fd5a7c8320a0b6d4',1,'kouta::utils::LoggerAware']]],
-  ['log_5fwarning_4',['log_warning',['../classkouta_1_1utils_1_1LoggerAware.html#a67bbec7713fbd49b3ba1f6e80ce98f51',1,'kouta::utils::LoggerAware']]],
-  ['logger_20aware_20classes_5',['Logger-aware classes',['../docs-utils.html#autotoc_md11',1,'']]],
-  ['logger_2daware_2ehpp_6',['logger-aware.hpp',['../logger-aware_8hpp.html',1,'']]],
-  ['loggeraware_7',['loggeraware',['../classkouta_1_1utils_1_1LoggerAware.html',1,'kouta::utils::LoggerAware'],['../classkouta_1_1utils_1_1LoggerAware.html#a90e7db46974f4efc7a7416fb9b8d185e',1,'kouta::utils::LoggerAware::LoggerAware(const LoggerAware &amp;)=default'],['../classkouta_1_1utils_1_1LoggerAware.html#ac42b1c06ee73f53d420748180f34aef5',1,'kouta::utils::LoggerAware::LoggerAware(LoggerAware &amp;&amp;)=default'],['../classkouta_1_1utils_1_1LoggerAware.html#abaa49cc81f052c8da115cac7421e237f',1,'kouta::utils::LoggerAware::LoggerAware()=default'],['../classkouta_1_1utils_1_1LoggerAware.html#a5caff9128f0a668a49a648ffdd0b146d',1,'kouta::utils::LoggerAware::LoggerAware(ILogger *logger)']]]
+  ['ilogger_0',['ILogger',['../classkouta_1_1utils_1_1ILogger.html',1,'kouta::utils::ILogger'],['../docs-utils.html#autotoc_md65',1,'ILogger']]],
+  ['ilogger_2ehpp_1',['ilogger.hpp',['../ilogger_8hpp.html',1,'']]],
+  ['in_2',['in',['../classkouta_1_1db_1_1query_1_1ConditionGroup.html#a5d2d854452160f15ef14c5df5cefa0e2',1,'kouta::db::query::ConditionGroup::in(std::string_view column, std::initializer_list&lt; ValueType &gt; values)'],['../classkouta_1_1db_1_1query_1_1ConditionGroup.html#a644f7608c7e2af7fbc9cc0eaa8c6239d',1,'kouta::db::query::ConditionGroup::in(std::string_view column, const std::vector&lt; ValueType &gt; &amp;values)']]],
+  ['info_3',['info',['../classkouta_1_1utils_1_1ILogger.html#a54a3aba2c7d3d4c853eb541747a631f5',1,'kouta::utils::ILogger']]],
+  ['initialized_4',['initialized',['../classkouta_1_1db_1_1Client.html#ab70fd3571f6f6f0d6900802473db1f7c',1,'kouta::db::Client']]],
+  ['insert_5',['insert',['../classkouta_1_1db_1_1query_1_1QueryBuilder.html#a18f7b5ad8d06c467b1a635f19f4d8f00',1,'kouta::db::query::QueryBuilder::insert(std::string_view table, std::initializer_list&lt; ColumnPair &gt; columns)'],['../classkouta_1_1db_1_1query_1_1QueryBuilder.html#ac88321e7d90b288b77a917075aab8850',1,'kouta::db::query::QueryBuilder::insert(std::string_view table, const std::vector&lt; ColumnPair &gt; &amp;columns)']]],
+  ['insert_20and_20update_6',['INSERT and UPDATE',['../docs-db.html#autotoc_md46',1,'']]],
+  ['integrating_20into_20an_20application_7',['Integrating into an application',['../index.html#autotoc_md4',1,'']]],
+  ['integrating_20other_20libraries_8',['Integrating other libraries',['../docs-getting-started.html#autotoc_md13',1,'']]],
+  ['integration_9',['integration',['../docs-getting-started.html#autotoc_md9',1,'CMake integration'],['../docs-utils.html#autotoc_md64',1,'Logger integration']]],
+  ['into_20an_20application_10',['Integrating into an application',['../index.html#autotoc_md4',1,'']]],
+  ['introduction_2emd_11',['introduction.md',['../introduction_8md.html',1,'']]],
+  ['invalidstatement_12',['InvalidStatement',['../namespacekouta_1_1db.html#a3ec08daec6052f031f7dbe5811970d62a734bea29b83db34a336028c593fdbfb0',1,'kouta::db']]],
+  ['invoke_5fcallbacks_13',['invoke_callbacks',['../classkouta_1_1callback_1_1CallbackList.html#a8b6a79528a3d9d31380a8c7b3e3e7b37',1,'kouta::callback::CallbackList']]],
+  ['items_14',['items',['../classkouta_1_1db_1_1Page.html#afc49b4742c62b094c9cd12b145cabb6f',1,'kouta::db::Page::items() const'],['../classkouta_1_1db_1_1Page.html#ac2d917dcabe4157a5a78a4d9b78c0156',1,'kouta::db::Page::items()']]]
 ];

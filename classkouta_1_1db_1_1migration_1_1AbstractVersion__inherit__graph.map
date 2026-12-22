@@ -1,0 +1,5 @@
+<map id="kouta::db::migration::AbstractVersion" name="kouta::db::migration::AbstractVersion">
+<area shape="rect" id="Node000001" title="Abstract migration version definition." alt="" coords="22,81,175,126"/>
+<area shape="rect" id="Node000002" href="$classkouta_1_1utils_1_1LoggerAware.html" title="Abstract class providing integration with external loggers." alt="" coords="5,5,192,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,47,101,81,96,79,97,51"/>
+</map>

@@ -1,0 +1,13 @@
+<map id="kouta::db::migration::MigrationManager" name="kouta::db::migration::MigrationManager">
+<area shape="rect" id="Node000001" title="Simple database schema migration manager." alt="" coords="256,224,408,268"/>
+<area shape="rect" id="Node000002" href="$classkouta_1_1utils_1_1LoggerAware.html" title="Abstract class providing integration with external loggers." alt="" coords="5,123,192,151"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,155,287,222,282,224,140,160"/>
+<area shape="rect" id="Node000003" href="$classkouta_1_1utils_1_1ILogger.html" title="Interface defining logging capabilities for the library." alt="" coords="24,14,173,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="100,55,101,123,96,122,97,60"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="215,123,448,151"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="334,165,334,224,330,222,330,168"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="473,123,559,151"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="487,159,421,202,377,226,375,221,418,197,482,160"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="447,5,585,50"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="518,63,518,124,514,121,514,68"/>
+</map>

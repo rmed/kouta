@@ -1,0 +1,5 @@
+<map id="kouta::db::AbstractAdapter" name="kouta::db::AbstractAdapter">
+<area shape="rect" id="Node000001" title="Abstract database adapter definition." alt="" coords="5,81,200,109"/>
+<area shape="rect" id="Node000002" href="$classkouta_1_1utils_1_1LoggerAware.html" title="Abstract class providing integration with external loggers." alt="" coords="9,5,196,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,47,105,82,100,80,101,51"/>
+</map>

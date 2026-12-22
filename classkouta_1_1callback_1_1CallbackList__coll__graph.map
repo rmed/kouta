@@ -1,0 +1,8 @@
+<map id="kouta::callback::CallbackList&lt; TArgs &gt;" name="kouta::callback::CallbackList&lt; TArgs &gt;">
+<area shape="rect" id="Node000001" title="Callback list." alt="" coords="642,5,825,50"/>
+<area shape="rect" id="Node000002" href="$classkouta_1_1callback_1_1AbstractCallback.html" title=" " alt="" coords="5,11,187,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="201,16,211,16,414,9,618,16,645,19,639,20,618,21,414,14,211,21,202,22"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="304,37,505,98"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="202,42,306,56,301,57,202,48"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="521,52,618,41,639,41,645,40,618,46,521,58"/>
+</map>

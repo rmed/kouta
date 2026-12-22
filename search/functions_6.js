@@ -1,10 +1,9 @@
 var searchData=
 [
-  ['info_0',['info',['../classkouta_1_1utils_1_1ILogger.html#a54a3aba2c7d3d4c853eb541747a631f5',1,'kouta::utils::ILogger']]],
-  ['insert_5fbyte_1',['insert_byte',['../classkouta_1_1io_1_1Packer.html#a551fffb30c4cd9cd639f04b8aba2239c',1,'kouta::io::Packer']]],
-  ['insert_5fbytes_2',['insert_bytes',['../classkouta_1_1io_1_1Packer.html#ad2ac96aa95300013055724691bad9c70',1,'kouta::io::Packer::insert_bytes(InputIt first, InputIt last)'],['../classkouta_1_1io_1_1Packer.html#aa1f80becc2d2582d0ba9993b4d4c24d0',1,'kouta::io::Packer::insert_bytes(std::initializer_list&lt; std::uint8_t &gt; bytes)'],['../classkouta_1_1io_1_1Packer.html#a380d5cef46a85bb6eeefa09b60368e6b',1,'kouta::io::Packer::insert_bytes(const std::span&lt; const std::uint8_t &gt; &amp;view)']]],
-  ['insert_5ffloating_5fpoint_3',['insert_floating_point',['../classkouta_1_1io_1_1Packer.html#a2deff631c75d265e37e81e9210d65916',1,'kouta::io::Packer']]],
-  ['insert_5fintegral_4',['insert_integral',['../classkouta_1_1io_1_1Packer.html#aa9a6fe4b3d7fd4467b6c9af57d054cd2',1,'kouta::io::Packer']]],
-  ['insert_5fstring_5',['insert_string',['../classkouta_1_1io_1_1Packer.html#a925f8fe46755248cd9b783c99a4a90fb',1,'kouta::io::Packer']]],
-  ['invoke_5fcallbacks_6',['invoke_callbacks',['../classkouta_1_1base_1_1callback_1_1CallbackList.html#a7f31cec4d89f0d341a1888117b311ea2',1,'kouta::base::callback::CallbackList']]]
+  ['in_0',['in',['../classkouta_1_1db_1_1query_1_1ConditionGroup.html#a5d2d854452160f15ef14c5df5cefa0e2',1,'kouta::db::query::ConditionGroup::in(std::string_view column, std::initializer_list&lt; ValueType &gt; values)'],['../classkouta_1_1db_1_1query_1_1ConditionGroup.html#a644f7608c7e2af7fbc9cc0eaa8c6239d',1,'kouta::db::query::ConditionGroup::in(std::string_view column, const std::vector&lt; ValueType &gt; &amp;values)']]],
+  ['info_1',['info',['../classkouta_1_1utils_1_1ILogger.html#a54a3aba2c7d3d4c853eb541747a631f5',1,'kouta::utils::ILogger']]],
+  ['initialized_2',['initialized',['../classkouta_1_1db_1_1Client.html#ab70fd3571f6f6f0d6900802473db1f7c',1,'kouta::db::Client']]],
+  ['insert_3',['insert',['../classkouta_1_1db_1_1query_1_1QueryBuilder.html#a18f7b5ad8d06c467b1a635f19f4d8f00',1,'kouta::db::query::QueryBuilder::insert(std::string_view table, std::initializer_list&lt; ColumnPair &gt; columns)'],['../classkouta_1_1db_1_1query_1_1QueryBuilder.html#ac88321e7d90b288b77a917075aab8850',1,'kouta::db::query::QueryBuilder::insert(std::string_view table, const std::vector&lt; ColumnPair &gt; &amp;columns)']]],
+  ['invoke_5fcallbacks_4',['invoke_callbacks',['../classkouta_1_1callback_1_1CallbackList.html#a8b6a79528a3d9d31380a8c7b3e3e7b37',1,'kouta::callback::CallbackList']]],
+  ['items_5',['items',['../classkouta_1_1db_1_1Page.html#afc49b4742c62b094c9cd12b145cabb6f',1,'kouta::db::Page::items() const'],['../classkouta_1_1db_1_1Page.html#ac2d917dcabe4157a5a78a4d9b78c0156',1,'kouta::db::Page::items()']]]
 ];

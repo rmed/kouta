@@ -1,0 +1,18 @@
+<map id="kouta::db::AbstractAdapter" name="kouta::db::AbstractAdapter">
+<area shape="rect" id="Node000001" title="Abstract database adapter definition." alt="" coords="1117,214,1312,242"/>
+<area shape="rect" id="Node000002" href="$classkouta_1_1utils_1_1LoggerAware.html" title="Abstract class providing integration with external loggers." alt="" coords="287,210,474,238"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="489,222,1117,225,1116,230,489,227"/>
+<area shape="rect" id="Node000004" href="$classkouta_1_1db_1_1Client.html" title="Database client." alt="" coords="739,137,866,164"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="479,204,741,161,736,162,480,209"/>
+<area shape="rect" id="Node000003" href="$classkouta_1_1utils_1_1ILogger.html" title="Interface defining logging capabilities for the library." alt="" coords="5,210,155,238"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="170,221,289,222,284,225,171,226"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="882,162,1139,213,1134,213,881,168"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="292,17,468,44"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="484,26,585,35,638,46,689,63,719,78,747,97,790,136,785,135,744,101,717,82,687,67,637,51,584,41,485,31"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="309,70,452,98"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="467,88,573,100,689,118,754,136,749,136,687,124,573,106,467,94"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="272,122,489,184"/>
+<area shape="poly" id="edge7_Node000004_Node000007" title=" " alt="" coords="504,150,741,150,736,151,505,155"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="712,265,893,310"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="909,286,999,282,1093,269,1139,256,1179,243,1184,242,1141,261,1094,274,999,287,909,292"/>
+</map>

@@ -1,8 +1,20 @@
 <map id="include/kouta/utils/ilogger.hpp" name="include/kouta/utils/ilogger.hpp">
-<area shape="rect" id="Node000001" title=" " alt="" coords="19,5,161,45"/>
-<area shape="rect" id="Node000002" href="$utils_8hpp.html" title=" " alt="" coords="5,181,175,207"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="76,59,65,94,62,113,65,133,74,158,85,180,80,182,69,160,59,134,57,113,59,93,71,57"/>
-<area shape="rect" id="Node000003" href="$logger-aware_8hpp.html" title=" " alt="" coords="74,93,215,133"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="112,56,135,92,130,95,107,58"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="126,146,100,183,96,179,121,143"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="274,5,415,50"/>
+<area shape="rect" id="Node000002" href="$logger-aware_8hpp.html" title=" " alt="" coords="274,98,415,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="346,63,347,99,342,97,343,68"/>
+<area shape="rect" id="Node000003" href="$abstract-adapter_8hpp.html" title=" " alt="" coords="32,283,217,328"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="257,129,189,138,116,151,54,169,31,180,16,192,10,203,8,212,16,234,39,261,70,282,65,284,36,265,12,237,3,213,5,201,12,189,28,175,52,164,114,145,188,133,261,126"/>
+<area shape="rect" id="Node000004" href="$client_8hpp.html" title=" " alt="" coords="26,199,223,227"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="276,151,158,201,155,196,280,147"/>
+<area shape="rect" id="Node000005" href="$backend-error-handler_8hpp.html" title=" " alt="" coords="246,191,443,235"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="346,156,347,192,342,189,343,160"/>
+<area shape="rect" id="Node000007" href="$abstract-version_8hpp.html" title=" " alt="" coords="467,191,662,235"/>
+<area shape="poly" id="edge8_Node000002_Node000007" title=" " alt="" coords="411,146,514,190,509,190,411,152"/>
+<area shape="rect" id="Node000008" href="$migration-manager_8hpp.html" title=" " alt="" coords="533,283,729,328"/>
+<area shape="poly" id="edge10_Node000002_Node000008" title=" " alt="" coords="430,125,501,133,574,146,636,164,660,175,676,189,683,201,685,213,681,239,668,264,652,285,649,281,664,261,676,237,680,213,678,202,672,192,657,180,634,169,573,151,501,138,431,130"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="126,240,127,284,122,282,123,244"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="280,241,178,285,176,280,275,242"/>
+<area shape="rect" id="Node000006" href="$sqlite_8hpp.html" title=" " alt="" coords="263,283,426,328"/>
+<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="346,249,347,285,342,282,343,253"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="591,245,618,284,613,282,588,250"/>
 </map>

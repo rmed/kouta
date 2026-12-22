@@ -1,4 +1,6 @@
 var searchData=
 [
-  ['handle_5fexpiration_0',['handle_expiration',['../classkouta_1_1base_1_1Timer.html#a2cb2c23f9f6b639e54d9c46dce6a4a80',1,'kouta::base::Timer']]]
+  ['handle_0',['handle',['../classkouta_1_1db_1_1error_1_1BackendErrorHandler.html#a5a906efde36af3809ab09fe1b7ef4bb6',1,'kouta::db::error::BackendErrorHandler::handle()'],['../classkouta_1_1db_1_1error_1_1sqlite_1_1SqliteErrorHandler.html#a871029d476324cb5e28876255d99ccee',1,'kouta::db::error::sqlite::SqliteErrorHandler::handle()']]],
+  ['has_5fnext_5fpage_1',['has_next_page',['../classkouta_1_1db_1_1Page.html#a54475043d84c3716b826c9ca50ad68fa',1,'kouta::db::Page']]],
+  ['has_5fprev_5fpage_2',['has_prev_page',['../classkouta_1_1db_1_1Page.html#a009f47ad4f02fc021adb10cbfd88d323',1,'kouta::db::Page']]]
 ];

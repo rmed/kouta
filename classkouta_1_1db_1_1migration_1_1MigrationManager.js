@@ -1,0 +1,27 @@
+var classkouta_1_1db_1_1migration_1_1MigrationManager =
+[
+    [ "Pool", "classkouta_1_1db_1_1migration_1_1MigrationManager.html#aea3bcd7bcf9c8239af54dd4d428e6750", null ],
+    [ "VersionContainer", "classkouta_1_1db_1_1migration_1_1MigrationManager.html#af1dc26d3556e3931445f367dbd8d647a", null ],
+    [ "MigrationManager", "classkouta_1_1db_1_1migration_1_1MigrationManager.html#aff56db60d5ca0db05b8cf54710f9fa0e", null ],
+    [ "MigrationManager", "classkouta_1_1db_1_1migration_1_1MigrationManager.html#a3636adb3c1c1b6d4bb4fd06feb9b95d2", null ],
+    [ "MigrationManager", "classkouta_1_1db_1_1migration_1_1MigrationManager.html#a6d7430ffd9b6148c42244d0bb54fe8cf", null ],
+    [ "MigrationManager", "classkouta_1_1db_1_1migration_1_1MigrationManager.html#abab4080fd781192b8ae9e5462e89b94e", null ],
+    [ "~MigrationManager", "classkouta_1_1db_1_1migration_1_1MigrationManager.html#a88a08768fb8b236d8385809b60e2df7a", null ],
+    [ "add_installed_version", "classkouta_1_1db_1_1migration_1_1MigrationManager.html#a62b9b7c1632f0134cb212a0f5cc2efce", null ],
+    [ "add_version", "classkouta_1_1db_1_1migration_1_1MigrationManager.html#a6c72e6019c78b1b3de44ef5c62869acc", null ],
+    [ "add_versions", "classkouta_1_1db_1_1migration_1_1MigrationManager.html#acf9ac67a7f2863fb41362e8e2746f3cd", null ],
+    [ "create_schema_table", "classkouta_1_1db_1_1migration_1_1MigrationManager.html#a12bd656efff01c571f85d6d964669954", null ],
+    [ "delete_installed_version", "classkouta_1_1db_1_1migration_1_1MigrationManager.html#a6bd9add9d915bfd92ec23e9a719e4ba3", null ],
+    [ "downgrade", "classkouta_1_1db_1_1migration_1_1MigrationManager.html#a1fb1c2c26f967d4c337a776675e07ac7", null ],
+    [ "operator=", "classkouta_1_1db_1_1migration_1_1MigrationManager.html#afa79fda4932e1b90023faee672d289c0", null ],
+    [ "operator=", "classkouta_1_1db_1_1migration_1_1MigrationManager.html#aa1cc6dca0a6044b4a883da3d68efc735", null ],
+    [ "retrieve_installed_version", "classkouta_1_1db_1_1migration_1_1MigrationManager.html#a998953d80deb51132d711efab7ac75f6", null ],
+    [ "set_pool", "classkouta_1_1db_1_1migration_1_1MigrationManager.html#a2cd7eba036602fe2fd26d0191028ccd5", null ],
+    [ "upgrade", "classkouta_1_1db_1_1migration_1_1MigrationManager.html#a6ba705a0e608d96138d2e2eadde1bc5c", null ],
+    [ "upgrade", "classkouta_1_1db_1_1migration_1_1MigrationManager.html#aac15ad13361014864462acb31eb745d5", null ],
+    [ "versions", "classkouta_1_1db_1_1migration_1_1MigrationManager.html#a86c92196da4d30f01a5b41910348a3fa", null ],
+    [ "versions", "classkouta_1_1db_1_1migration_1_1MigrationManager.html#a7f1832ea651a1612c582281c44474a33", null ],
+    [ "m_pool", "classkouta_1_1db_1_1migration_1_1MigrationManager.html#ae0bc46bdbe8a18babb954fc6dafba446", null ],
+    [ "m_table", "classkouta_1_1db_1_1migration_1_1MigrationManager.html#a7540917abd8ceebfd1c461697735bfd2", null ],
+    [ "m_versions", "classkouta_1_1db_1_1migration_1_1MigrationManager.html#a320ea6c2e99a64102397bdd8376693e4", null ]
+];

@@ -1,0 +1,13 @@
+<map id="kouta::db::Client" name="kouta::db::Client">
+<area shape="rect" id="Node000001" title="Database client." alt="" coords="712,96,839,124"/>
+<area shape="rect" id="Node000002" href="$classkouta_1_1utils_1_1LoggerAware.html" title="Abstract class providing integration with external loggers." alt="" coords="287,16,474,44"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="489,28,587,38,639,47,689,60,725,75,757,96,751,96,723,80,687,65,638,52,587,43,490,34"/>
+<area shape="rect" id="Node000003" href="$classkouta_1_1utils_1_1ILogger.html" title="Interface defining logging capabilities for the library." alt="" coords="5,16,155,44"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="170,28,289,29,285,32,171,33"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="292,68,468,96"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="484,87,714,105,709,107,484,92"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="309,124,452,152"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="467,140,573,140,688,131,727,125,733,124,688,137,573,146,467,146"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="272,177,489,238"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="504,206,596,196,642,186,687,172,727,149,757,126,762,124,730,153,689,176,644,191,597,201,505,211"/>
+</map>

@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['packer_0',['Packer',['../classkouta_1_1io_1_1Packer.html',1,'kouta::io']]],
-  ['parser_1',['Parser',['../classkouta_1_1io_1_1Parser.html',1,'kouta::io']]]
+  ['loggeraware_0',['LoggerAware',['../classkouta_1_1utils_1_1LoggerAware.html',1,'kouta::utils']]]
 ];

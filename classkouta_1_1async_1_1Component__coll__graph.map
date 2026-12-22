@@ -1,0 +1,7 @@
+<map id="kouta::async::Component" name="kouta::async::Component">
+<area shape="rect" id="Node000001" title="Base class for asynchronous components." alt="" coords="5,5,192,33"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="207,10,218,19,210,27,193,30,191,25,208,22,213,19,207,16"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="15,106,182,151"/>
+<area shape="poly" id="edge3_Node000002_Node000001" title=" " alt="" coords="67,46,63,58,60,69,63,81,78,105,73,106,58,83,55,69,58,56,70,42"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="101,89,101,57,100,36,102,31,106,57,106,91"/>
+</map>

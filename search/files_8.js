@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['root_2ehpp_0',['root.hpp',['../root_8hpp.html',1,'']]]
+  ['migration_2dmanager_2ehpp_0',['migration-manager.hpp',['../migration-manager_8hpp.html',1,'']]]
 ];

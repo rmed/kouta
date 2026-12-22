@@ -1,0 +1,17 @@
+<map id="include/kouta/db/error/backend&#45;error&#45;handler.hpp" name="include/kouta/db/error/backend&#45;error&#45;handler.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="117,5,313,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,106,65,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,53,78,100,76,101,72,97,75,96,172,48"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="88,106,182,134"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="194,52,159,96,154,93,198,48"/>
+<area shape="rect" id="Node000004" href="$result-code_8hpp.html" title=" " alt="" coords="205,106,388,134"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="235,48,277,95,272,95,234,53"/>
+<area shape="rect" id="Node000006" href="$logger-aware_8hpp.html" title=" " alt="" coords="412,98,546,143"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="278,48,404,92,399,94,278,53"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="264,191,329,218"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="298,133,299,176,294,174,295,137"/>
+<area shape="rect" id="Node000007" href="$ilogger_8hpp.html" title=" " alt="" coords="432,191,526,218"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="481,141,481,177,477,174,477,145"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="431,266,527,294"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="481,217,481,252,477,249,477,221"/>
+</map>

@@ -1,4 +1,26 @@
 var searchData=
 [
-  ['base_20package_0',['Base package',['../docs-base.html',1,'']]]
+  ['a_20callback_20type_0',['Choosing a callback type',['../docs-callback.html#autotoc_md35',1,'']]],
+  ['a_20component_1',['Constructing a component',['../docs-async.html#autotoc_md18',1,'']]],
+  ['a_20glance_2',['Design at a glance',['../index.html#autotoc_md0',1,'']]],
+  ['abstractadapter_3',['AbstractAdapter',['../docs-db.html#autotoc_md41',1,'']]],
+  ['abstractcallback_4',['AbstractCallback',['../docs-callback.html#autotoc_md28',1,'']]],
+  ['adding_20child_20components_5',['Adding child components',['../docs-getting-started.html#autotoc_md12',1,'']]],
+  ['an_20application_6',['Integrating into an application',['../index.html#autotoc_md4',1,'']]],
+  ['and_20cmake_7',['Dependencies and CMake',['../docs-db.html#autotoc_md36',1,'']]],
+  ['and_20connecting_8',['Constructing and connecting',['../docs-db.html#autotoc_md39',1,'']]],
+  ['and_20lifetime_9',['Ownership and lifetime',['../docs-async.html#autotoc_md20',1,'']]],
+  ['and_20lifetime_20rules_10',['Threading and lifetime rules',['../docs-async.html#autotoc_md26',1,'']]],
+  ['and_20pagination_11',['Joins, ordering, and pagination',['../docs-db.html#autotoc_md48',1,'']]],
+  ['and_20placeholders_12',['Values and placeholders',['../docs-db.html#autotoc_md49',1,'']]],
+  ['and_20result_20codes_13',['Results and result codes',['../docs-db.html#autotoc_md37',1,'']]],
+  ['and_20strings_14',['Framing and strings',['../docs-parsing.html#autotoc_md60',1,'']]],
+  ['and_20update_15',['INSERT and UPDATE',['../docs-db.html#autotoc_md46',1,'']]],
+  ['another_20event_20loop_16',['Posting from another event loop',['../docs-async.html#autotoc_md21',1,'']]],
+  ['api_17',['API',['../docs-parsing.html#autotoc_md55',1,'API'],['../docs-parsing.html#autotoc_md58',1,'API']]],
+  ['application_18',['application',['../index.html#autotoc_md4',1,'Integrating into an application'],['../docs-getting-started.html#autotoc_md10',1,'Minimal application']]],
+  ['architecture_19',['Architecture',['../docs-async.html#autotoc_md15',1,'']]],
+  ['argument_20ownership_20',['Argument ownership',['../docs-callback.html#autotoc_md31',1,'']]],
+  ['async_20library_21',['Async library',['../docs-async.html',1,'']]],
+  ['at_20a_20glance_22',['Design at a glance',['../index.html#autotoc_md0',1,'']]]
 ];

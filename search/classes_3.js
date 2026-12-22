@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['enumset_0',['EnumSet',['../classkouta_1_1utils_1_1EnumSet.html',1,'kouta::utils']]]
+  ['deferredcallback_0',['DeferredCallback',['../classkouta_1_1async_1_1DeferredCallback.html',1,'kouta::async']]],
+  ['directcallback_1',['DirectCallback',['../classkouta_1_1callback_1_1DirectCallback.html',1,'kouta::callback']]]
 ];

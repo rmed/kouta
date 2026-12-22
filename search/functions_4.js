@@ -1,8 +1,26 @@
 var searchData=
 [
   ['enumset_0',['EnumSet',['../classkouta_1_1utils_1_1EnumSet.html#aafbd1ea62809cb29808393769712a805',1,'kouta::utils::EnumSet']]],
-  ['error_1',['error',['../classkouta_1_1utils_1_1ILogger.html#a6a3362907d7edd00470be078d4b29f74',1,'kouta::utils::ILogger']]],
-  ['extract_5ffloating_5fpoint_2',['extract_floating_point',['../classkouta_1_1io_1_1Parser.html#a3c543aae32379e585919d64309753430',1,'kouta::io::Parser']]],
-  ['extract_5fintegral_3',['extract_integral',['../classkouta_1_1io_1_1Parser.html#a6c4cca042435cc1ef52369e4e2dde319',1,'kouta::io::Parser']]],
-  ['extract_5fstring_4',['extract_string',['../classkouta_1_1io_1_1Parser.html#af5ef289df232b7a168c37247ab06bbb8',1,'kouta::io::Parser']]]
+  ['erase_1',['erase',['../classkouta_1_1db_1_1query_1_1QueryBuilder.html#ad0372cb95e70a753ca461d0cfb512a38',1,'kouta::db::query::QueryBuilder']]],
+  ['error_2',['error',['../classkouta_1_1utils_1_1ILogger.html#a6a3362907d7edd00470be078d4b29f74',1,'kouta::utils::ILogger']]],
+  ['extract_3',['extract',['../classkouta_1_1parsing_1_1Parser.html#a346dcec2649a666b56a4bf948a7d75e5',1,'kouta::parsing::Parser']]],
+  ['extract_5fdouble_4',['extract_double',['../classkouta_1_1parsing_1_1Parser.html#af28be7f5e7c828a8dd0cc37afe0a9b55',1,'kouta::parsing::Parser']]],
+  ['extract_5ffloat_5',['extract_float',['../classkouta_1_1parsing_1_1Parser.html#a52bec8d94d1a756cfbe76509a9450730',1,'kouta::parsing::Parser']]],
+  ['extract_5fint16_6',['extract_int16',['../classkouta_1_1parsing_1_1Parser.html#a977f0c5690b164fa8d21015c1e6ade42',1,'kouta::parsing::Parser']]],
+  ['extract_5fint24_7',['extract_int24',['../classkouta_1_1parsing_1_1Parser.html#a4f2bb572eb32a0372b6603c94a41fd93',1,'kouta::parsing::Parser']]],
+  ['extract_5fint32_8',['extract_int32',['../classkouta_1_1parsing_1_1Parser.html#a8651c9320ddff8f2543c0de8cbe45455',1,'kouta::parsing::Parser']]],
+  ['extract_5fint40_9',['extract_int40',['../classkouta_1_1parsing_1_1Parser.html#a53dfe67cc30dc98816c8d3e57f7d4e5e',1,'kouta::parsing::Parser']]],
+  ['extract_5fint48_10',['extract_int48',['../classkouta_1_1parsing_1_1Parser.html#a932a87f3f426829356e0c7c061c21971',1,'kouta::parsing::Parser']]],
+  ['extract_5fint56_11',['extract_int56',['../classkouta_1_1parsing_1_1Parser.html#af9bf768457e44487de4b271a8e105f81',1,'kouta::parsing::Parser']]],
+  ['extract_5fint64_12',['extract_int64',['../classkouta_1_1parsing_1_1Parser.html#a37590c3ccb9a514455f3e4e23b910a81',1,'kouta::parsing::Parser']]],
+  ['extract_5fint8_13',['extract_int8',['../classkouta_1_1parsing_1_1Parser.html#afe5fdca8085fb1ee12bbc02388eab906',1,'kouta::parsing::Parser']]],
+  ['extract_5fstring_14',['extract_string',['../classkouta_1_1parsing_1_1Parser.html#afc3b6aaaa5224dd4bb3913bef422da99',1,'kouta::parsing::Parser']]],
+  ['extract_5fuint16_15',['extract_uint16',['../classkouta_1_1parsing_1_1Parser.html#ac79c5909b206a7fec4e6686cbd75a42f',1,'kouta::parsing::Parser']]],
+  ['extract_5fuint24_16',['extract_uint24',['../classkouta_1_1parsing_1_1Parser.html#ad7fcfc676afffab1776ba45b044e89de',1,'kouta::parsing::Parser']]],
+  ['extract_5fuint32_17',['extract_uint32',['../classkouta_1_1parsing_1_1Parser.html#ac17e523b83e5cc47e1d3718d54260361',1,'kouta::parsing::Parser']]],
+  ['extract_5fuint40_18',['extract_uint40',['../classkouta_1_1parsing_1_1Parser.html#a87973e57b7b34a8aae45c524782ab57c',1,'kouta::parsing::Parser']]],
+  ['extract_5fuint48_19',['extract_uint48',['../classkouta_1_1parsing_1_1Parser.html#af12b8055b0c3191e24c397a41ef0ef46',1,'kouta::parsing::Parser']]],
+  ['extract_5fuint56_20',['extract_uint56',['../classkouta_1_1parsing_1_1Parser.html#a97c4a1dee4c34c3e6e1fb274ec1aee54',1,'kouta::parsing::Parser']]],
+  ['extract_5fuint64_21',['extract_uint64',['../classkouta_1_1parsing_1_1Parser.html#ab5260abfff865903a860fbe4dfcaba72',1,'kouta::parsing::Parser']]],
+  ['extract_5fuint8_22',['extract_uint8',['../classkouta_1_1parsing_1_1Parser.html#ac8027e6851dd4c9d98c374d56385829a',1,'kouta::parsing::Parser']]]
 ];

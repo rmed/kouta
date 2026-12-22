@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['reference_0',['reference',['../classkouta_1_1utils_1_1EnumSet.html#a2d2d5ab82eea00ece75afd3f07e02b0d',1,'kouta::utils::EnumSet']]]
+  ['leasemap_0',['LeaseMap',['../classkouta_1_1db_1_1Client.html#a06a8aeacdbfb83ebace0abe400f06024',1,'kouta::db::Client']]]
 ];
